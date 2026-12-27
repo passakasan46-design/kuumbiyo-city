@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KOOMBIYO RP — Live the Colombo Life</title>
-    <!-- Official Favicon -->
-    <link rel="icon" type="image/png" href="kuumbiyo_logo.png">
+    <title>KOOMBIYO RP — Colombo City | Living Blueprint Monograph</title>
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Unbounded, Space Grotesk & JetBrains Mono -->
+    <!-- Fonts: Syne, Unbounded, Space Grotesk, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Unbounded:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -23,16 +22,18 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        display: ['Unbounded', 'sans-serif'],
+                        display: ['Unbounded', 'Syne', 'sans-serif'],
+                        editorial: ['Syne', 'sans-serif'],
                         sans: ['Space Grotesk', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        noir: '#070709',
-                        surface: '#0e0e12',
+                        ink: '#060609',
+                        folio: '#0c0d13',
                         amberlamp: '#f5a623',
-                        crimson: '#ff1f3d',
-                        offwhite: '#f4f4f6',
+                        crimson: '#ff2442',
+                        lotus: '#d946ef',
+                        emerald: '#10b981',
                     }
                 }
             }
@@ -40,388 +41,314 @@
     </script>
 
     <style>
-        /* Core Noir Aesthetic & Custom Scrollbar */
-        :root {
-            --bg-noir: #070709;
-            --amber: #f5a623;
-            --crimson: #ff1f3d;
-            --glass: rgba(255, 255, 255, 0.03);
-            --glass-border: rgba(255, 255, 255, 0.09);
-        }
-
         html, body {
-            background-color: var(--bg-noir);
-            color: #f4f4f6;
+            background-color: #060609;
+            color: #f4f5f8;
             font-family: 'Space Grotesk', sans-serif;
             overflow-x: hidden;
         }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #070709; }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #f5a623, #ff1f3d);
-            border-radius: 3px;
-        }
-
-        /* Subtle Animated Film Grain Overlay */
-        .film-grain {
+        /* Vellum Blueprint Grid */
+        .blueprint-grid {
             position: fixed;
-            inset: -50%;
-            width: 200%;
-            height: 200%;
-            pointer-events: none;
-            z-index: 50;
-            opacity: 0.035;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-            animation: grainShift 8s steps(10) infinite;
-        }
-
-        @keyframes grainShift {
-            0%, 100% { transform: translate(0, 0); }
-            10% { transform: translate(-2%, -3%); }
-            30% { transform: translate(3%, 2%); }
-            50% { transform: translate(-1%, 4%); }
-            70% { transform: translate(2%, -2%); }
-            90% { transform: translate(-3%, 1%); }
-        }
-
-        /* Cursor Spotlight Glow on Bento Cards */
-        .bento-card {
-            position: relative;
-            background: rgba(255, 255, 255, 0.025);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            overflow: hidden;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .bento-card::before {
-            content: '';
-            position: absolute;
             inset: 0;
-            background: radial-gradient(500px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(245, 166, 35, 0.14), rgba(255, 31, 61, 0.06) 35%, transparent 65%);
-            opacity: 0;
-            transition: opacity 0.35s ease;
             pointer-events: none;
             z-index: 0;
+            background-image:
+                linear-gradient(to right, rgba(245, 166, 35, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(245, 166, 35, 0.045) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
         }
 
-        .bento-card:hover::before {
-            opacity: 1;
+        .monograph-card {
+            background: linear-gradient(155deg, rgba(16, 18, 26, 0.86), rgba(9, 10, 15, 0.92));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
 
-        .bento-card:hover {
-            border-color: rgba(245, 166, 35, 0.45);
-            box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85), 0 0 30px -12px rgba(245, 166, 35, 0.25);
-            transform: translateY(-4px);
-        }
-
-        .bento-card > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Floating Global Cursor Ambient Light */
-        #cursorGlow {
-            position: fixed;
-            width: 520px;
-            height: 520px;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 1;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(245, 166, 35, 0.08) 0%, rgba(255, 31, 61, 0.04) 38%, transparent 70%);
-            transition: width 0.3s ease, height 0.3s ease;
-        }
-
-        /* Kinetic Angled Marquee */
-        .marquee-wrapper {
-            overflow: hidden;
-            white-space: nowrap;
-            display: flex;
-            transform: rotate(-1.6deg) scale(1.04);
-        }
-
-        .marquee-track {
-            display: flex;
-            align-items: center;
-            animation: marqueeScroll 28s linear infinite;
-        }
-
-        .marquee-wrapper:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes marqueeScroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* Rotating Halo Ring for Vilgrax */
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .ring-spin {
-            animation: spinSlow 10s linear infinite;
-        }
-
-        /* Luxury Shimmer on Product Cards */
         .shimmer-btn {
             position: relative;
             overflow: hidden;
+            transform: translateZ(0);
         }
         .shimmer-btn::after {
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
-            width: 60%;
+            left: -130%;
+            width: 65%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.65s ease;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .shimmer-btn:hover::after {
-            left: 140%;
+            left: 145%;
         }
 
-        /* Editorial Scroll Reveal */
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        @keyframes haloSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        .halo-ring {
+            animation: haloSpin 9s linear infinite;
         }
 
-        /* Floating Logo Animation */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(0.6deg); }
-        }
-        .animate-float {
-            animation: floatSlow 5.5s ease-in-out infinite;
-        }
-
-        /* Subtle HUD Corner Brackets */
-        .hud-frame {
-            position: relative;
-        }
-        .hud-frame::before, .hud-frame::after {
-            content: '';
-            position: absolute;
-            width: 18px;
-            height: 18px;
-            border-color: rgba(245, 166, 35, 0.65);
-            pointer-events: none;
-        }
-        .hud-frame::before {
-            top: -1px;
-            left: -1px;
-            border-top: 2px solid;
-            border-left: 2px solid;
-        }
-        .hud-frame::after {
-            bottom: -1px;
-            right: -1px;
-            border-bottom: 2px solid;
-            border-right: 2px solid;
-        }
-
-        /* Redacted Stripe Pattern */
         .redacted-bar {
             background: repeating-linear-gradient(
                 -45deg,
-                rgba(255, 31, 61, 0.14),
-                rgba(255, 31, 61, 0.14) 8px,
-                rgba(255, 255, 255, 0.03) 8px,
-                rgba(255, 255, 255, 0.03) 16px
+                rgba(255, 36, 66, 0.28),
+                rgba(255, 36, 66, 0.28) 6px,
+                rgba(255, 255, 255, 0.04) 6px,
+                rgba(255, 255, 255, 0.04) 12px
             );
         }
 
-        /* Subtle Hero Title Outline Stroke */
-        .text-outline {
-            color: transparent;
-            -webkit-text-stroke: 1.5px rgba(244, 244, 246, 0.28);
+        @media (prefers-reduced-motion: reduce) {
+            .halo-ring { animation: none; }
+            .shimmer-btn::after { display: none; }
         }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #060609; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #ff2442, #f5a623, #d946ef); border-radius: 999px; }
     </style>
 </head>
-<body class="relative selection:bg-amberlamp selection:text-noir">
+<body class="selection:bg-crimson selection:text-white relative">
+    <!-- Architectural Blueprint Grid -->
+    <div class="blueprint-grid"></div>
 
-    <!-- Animated Film Grain Overlay -->
-    <div class="film-grain"></div>
-
-    <!-- Ambient Volumetric Bokeh Canvas -->
-    <canvas id="bokehCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-    <!-- Global Soft Cursor Spotlight -->
-    <div id="cursorGlow" class="hidden md:block"></div>
-
-    <!-- Hidden File Input for Live Local Logo Preview -->
-    <input type="file" id="logoFileInput" accept="image/*" class="hidden" aria-label="Upload custom logo preview">
+    <!-- Self-Drawing Colombo Metro Blueprint Spine (Desktop) -->
+    <svg id="blueprintSpine" class="hidden xl:block fixed left-5 top-24 bottom-8 w-8 z-30 pointer-events-none" viewBox="0 0 32 800" preserveAspectRatio="none">
+        <line x1="16" y1="0" x2="16" y2="800" stroke="rgba(255,255,255,0.09)" stroke-width="1.5" stroke-dasharray="4 6"/>
+        <path id="spineDrawPath" d="M16,0 L16,180 L24,220 L8,340 L16,410 L24,560 L16,660 L16,800" fill="none" stroke="url(#spineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+        <defs>
+            <linearGradient id="spineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5a623"/>
+                <stop offset="50%" stop-color="#ff2442"/>
+                <stop offset="100%" stop-color="#d946ef"/>
+            </linearGradient>
+        </defs>
+    </svg>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-6 right-6 z-[95] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-surface/95 backdrop-blur-xl border border-amberlamp/40 px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-2xl">
-            <i id="toastIcon" class="fa-solid fa-circle-check text-amberlamp text-base"></i>
-            <span id="toastMsg" class="font-mono text-xs uppercase tracking-wider text-offwhite">Notification</span>
+    <div id="toast" class="fixed top-20 right-4 sm:right-6 z-[150] -translate-y-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="monograph-card border-amberlamp/50 px-4 py-2.5 rounded-2xl flex items-center gap-2.5">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-amberlamp text-xs"></i>
+            <span id="toastMsg" class="font-mono text-xs text-white">Updated</span>
         </div>
     </div>
 
-    <!-- Discreet Bottom-Left Logo Preview Button -->
-    <button onclick="document.getElementById('logoFileInput').click()" class="fixed bottom-6 left-6 z-40 bg-surface/80 backdrop-blur-xl border border-white/10 hover:border-amberlamp/60 px-3.5 py-2.5 rounded-full font-mono text-[11px] uppercase tracking-wider text-zinc-400 hover:text-amberlamp flex items-center gap-2 transition shadow-2xl" title="Preview a custom logo image locally">
-        <i class="fa-regular fa-image text-amberlamp"></i>
-        <span class="hidden sm:inline">Preview Logo</span>
-    </button>
-
-    <!-- Top Floating Editorial Navbar -->
-    <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4">
-        <nav class="max-w-7xl mx-auto bg-noir/75 backdrop-blur-2xl border border-white/10 rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
-            <!-- Brand -->
-            <a href="#home" class="flex items-center gap-3 group shrink-0">
-                <div class="w-9 h-9 rounded-full bg-surface border border-amberlamp/40 overflow-hidden p-0.5 flex items-center justify-center group-hover:border-amberlamp transition">
-                    <img src="kuumbiyo_logo.png" alt="Koombiyo RP" class="w-full h-full object-contain logo-img" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0e0e12/f5a623?text=K';">
-                </div>
-                <div class="leading-none">
-                    <span class="font-display font-extrabold text-sm tracking-tight text-offwhite block">KOOMBIYO</span>
-                    <span class="font-mono text-[9px] tracking-[0.25em] text-amberlamp uppercase">CMB • RP</span>
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-50 h-16 bg-ink/85 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+            <a href="#hero" class="flex items-center gap-3 shrink-0">
+                <img
+                    src="kuumbiyo_logo.png"
+                    alt="Koombiyo RP Logo"
+                    class="w-9 h-9 object-contain koombiyo-logo"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%2216%22 fill=%22%230c0d13%22/%3E%3Ctext x=%2250%25%22 y=%2257%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f5a623%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2234%22%3EK%3C/text%3E%3C/svg%3E';"
+                >
+                <div class="leading-tight">
+                    <span class="font-display font-black text-sm tracking-wide text-white block">KOOMBIYO RP</span>
+                    <span class="font-mono text-[10px] tracking-[0.2em] text-amberlamp uppercase">Blueprint Edition</span>
                 </div>
             </a>
 
-            <!-- Desktop Navigation -->
-            <div class="hidden lg:flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-                <a href="#home" class="hover:text-offwhite transition">Index</a>
-                <a href="#colombo" class="hover:text-amberlamp transition">Colombo Map</a>
-                <a href="#shop" class="hover:text-amberlamp transition">Armory & Shop</a>
-                <a href="#staff" class="hover:text-crimson transition">Dossier</a>
-                <a href="#whitelist" class="hover:text-offwhite transition">Clearance</a>
-            </div>
+            <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-wider text-zinc-300">
+                <a href="#blueprint" class="hover:text-amberlamp transition">Blueprint Map</a>
+                <a href="#shop" class="hover:text-crimson transition">Armory Shop</a>
+                <a href="#staff" class="hover:text-lotus transition">Staff</a>
+                <a href="#whitelist" class="hover:text-emerald transition">Whitelist</a>
+            </nav>
 
-            <!-- Right HUD Actions -->
-            <div class="flex items-center gap-2.5">
-                <!-- Live Server Status Indicator -->
-                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberlamp opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amberlamp"></span>
-                    </span>
-                    <span class="font-mono text-[10px] tracking-widest text-zinc-300"><strong class="text-offwhite">142</strong> ONLINE</span>
-                </div>
-
-                <!-- Cart Drawer Button -->
-                <button id="cartOpenBtn" class="relative w-10 h-10 rounded-full bg-white/[0.05] hover:bg-amberlamp hover:text-noir border border-white/10 hover:border-amberlamp text-offwhite flex items-center justify-center transition" aria-label="Open Cart">
-                    <i class="fa-solid fa-bag-shopping text-sm"></i>
-                    <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-crimson text-white font-mono text-[10px] font-bold flex items-center justify-center shadow-lg">0</span>
+            <div class="flex items-center gap-2">
+                <button id="synthToggleBtn" class="monograph-card hover:border-lotus/60 px-3 py-2 rounded-full font-mono text-[11px] text-zinc-200 flex items-center gap-1.5 transition" title="Toggle Web Audio Synth">
+                    <i id="synthIcon" class="fa-solid fa-wave-square text-zinc-400"></i>
+                    <span id="synthLabel" class="hidden sm:inline">Synth Off</span>
                 </button>
+                <button id="swapLogoBtn" class="monograph-card hover:border-amberlamp/60 px-3 py-2 rounded-full font-mono text-[11px] text-amberlamp flex items-center gap-1.5 transition" title="Upload Custom Logo">
+                    <i class="fa-solid fa-upload"></i>
+                    <span class="hidden lg:inline">Logo</span>
+                </button>
+                <input type="file" id="logoFileInput" accept="image/*" class="hidden">
 
-                <!-- Mobile Menu Toggle -->
-                <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-full bg-white/[0.05] border border-white/10 text-offwhite flex items-center justify-center" aria-label="Open Menu">
-                    <i class="fa-solid fa-bars text-sm"></i>
+                <button id="cartOpenBtn" class="relative monograph-card hover:border-crimson/70 px-3.5 py-2 rounded-full font-mono text-xs text-white flex items-center gap-2 transition">
+                    <i class="fa-solid fa-bag-shopping text-crimson"></i>
+                    <span class="hidden sm:inline">Bag</span>
+                    <span id="cartBadge" class="w-5 h-5 rounded-full bg-amberlamp text-ink text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+                <button id="mobileMenuBtn" class="md:hidden monograph-card w-10 h-10 rounded-full flex items-center justify-center text-white" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
-        </nav>
+        </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobileMenu" class="hidden lg:hidden mt-2 max-w-7xl mx-auto bg-noir/95 backdrop-blur-2xl border border-white/10 rounded-3xl p-5 flex flex-col gap-3 font-mono text-xs uppercase tracking-[0.2em] text-zinc-300">
-            <a href="#home" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-white/5 hover:text-amberlamp">01 / Index</a>
-            <a href="#colombo" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-white/5 hover:text-amberlamp">02 / Colombo Map</a>
-            <a href="#shop" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-white/5 hover:text-amberlamp">03 / Armory & Shop</a>
-            <a href="#staff" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-white/5 hover:text-crimson">04 / Staff Dossier</a>
-            <a href="#whitelist" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-white/5 hover:text-offwhite">05 / Entry Clearance</a>
+        <div id="mobileMenu" class="hidden md:hidden bg-ink/95 backdrop-blur-xl border-b border-white/10 px-4 py-4 space-y-2 font-mono text-xs uppercase">
+            <a href="#blueprint" class="block py-2 text-zinc-200 hover:text-amberlamp">Blueprint Map</a>
+            <a href="#shop" class="block py-2 text-zinc-200 hover:text-crimson">Armory Shop</a>
+            <a href="#staff" class="block py-2 text-zinc-200 hover:text-lotus">Staff</a>
+            <a href="#whitelist" class="block py-2 text-emerald">Whitelist</a>
         </div>
     </header>
 
-    <!-- ==========================================
-         01. ASYMMETRIC EDITORIAL HERO SECTION
-    =========================================== -->
-    <section id="home" class="relative z-10 min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-            <!-- Left Editorial Column (7 cols) -->
+    <!-- Hero Section with 5-Layer Colombo Parallax Canvas -->
+    <section id="hero" class="relative min-h-[92vh] pt-24 pb-16 px-4 sm:px-6 flex items-center overflow-hidden">
+        <!-- 5-Layer Generative Colombo Canvas -->
+        <canvas id="colomboParallaxCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-ink/35 via-ink/55 to-ink pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-6">
-                <!-- Live Tactical Badge -->
-                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/[0.04] border border-amberlamp/35">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-crimson opacity-80"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-crimson"></span>
+                <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full monograph-card font-mono text-[11px] uppercase tracking-[0.2em] text-amberlamp">
+                    <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+                    <span>Colombo 1:1 Minecraft Map</span>
+                    <span class="text-zinc-500">•</span>
+                    <span class="text-lotus">GTA 5 RP Systems</span>
+                </div>
+
+                <h1 class="font-display font-black text-4xl sm:text-6xl xl:text-7xl leading-[0.93] tracking-tight uppercase text-white">
+                    KOOMBIYO RP
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amberlamp via-crimson to-lotus mt-2">
+                        COLOMBO CITY
                     </span>
-                    <span class="font-mono text-[11px] tracking-[0.22em] text-amberlamp uppercase">Season 01 • Real Colombo Map</span>
-                </div>
+                </h1>
 
-                <!-- Massive Layered Typography -->
-                <div class="relative select-none">
-                    <span class="block font-mono text-xs tracking-[0.35em] text-zinc-500 uppercase mb-2">6.9271° N, 79.8612° E — Sri Lanka</span>
-                    <h1 class="font-display font-black text-4xl sm:text-6xl xl:text-7xl leading-[0.95] tracking-tight text-offwhite uppercase">
-                        KOOMBIYO
-                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amberlamp via-offwhite to-crimson mt-1">COLOMBO RP</span>
-                    </h1>
-                    <p class="font-display font-bold text-xl sm:text-3xl text-outline uppercase tracking-wide mt-2">
-                        Live the Colombo Life...
-                    </p>
-                </div>
-
-                <!-- Subcopy -->
-                <p class="text-zinc-400 text-base sm:text-lg max-w-xl leading-relaxed">
-                    A nocturnal <strong class="text-offwhite font-medium">GTA 5–inspired Minecraft Roleplay</strong> universe built on a handcrafted <strong class="text-amberlamp font-medium">Real Sri Lanka Colombo City</strong> map. Navigate Lotus Tower nights, custom ballistics, underground syndicates, and exotic street imports.
+                <p class="font-editorial font-extrabold text-xl sm:text-2xl text-amberlamp tracking-wide">
+                    Live the Colombo Life...
                 </p>
 
-                <!-- Server IP Copy Pill + Dual CTAs -->
-                <div class="pt-2 flex flex-wrap items-center gap-4">
-                    <a href="#whitelist" class="shimmer-btn px-7 py-4 rounded-full bg-amberlamp hover:bg-offwhite text-noir font-display font-bold text-xs uppercase tracking-[0.16em] transition flex items-center gap-2.5 shadow-[0_0_30px_rgba(245,166,35,0.28)]">
-                        <span>Apply for Whitelist</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
-                    </a>
-                    <a href="#shop" class="px-7 py-4 rounded-full bg-white/[0.04] hover:bg-crimson/15 border border-white/15 hover:border-crimson/60 text-offwhite font-display font-bold text-xs uppercase tracking-[0.16em] transition flex items-center gap-2.5">
-                        <i class="fa-solid fa-gun text-crimson"></i>
-                        <span>Enter Armory & Shop</span>
-                    </a>
-                </div>
+                <p class="text-zinc-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+                    A living architectural monograph &amp; GTA-inspired roleplay server built on a real Sri Lanka Colombo City Minecraft map. Command custom 3D guns, tactical armor, tuned imports, CTB red buses, and syndicate heists.
+                </p>
 
-                <!-- Tactical Server IP Bar -->
-                <div class="pt-4">
-                    <button onclick="copyServerIP()" class="group inline-flex items-center gap-4 px-5 py-3 rounded-2xl bg-surface/80 border border-white/10 hover:border-amberlamp/50 transition">
-                        <div class="text-left">
-                            <span class="block font-mono text-[10px] tracking-[0.25em] text-zinc-500 uppercase">Direct Connect IP</span>
-                            <span class="font-mono font-bold text-sm sm:text-base text-offwhite group-hover:text-amberlamp transition">play.koombiyorp.lk</span>
-                        </div>
-                        <span class="w-9 h-9 rounded-xl bg-white/[0.05] group-hover:bg-amberlamp group-hover:text-noir flex items-center justify-center text-zinc-300 transition">
-                            <i class="fa-regular fa-copy text-xs"></i>
-                        </span>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button id="copyIpBtn" class="shimmer-btn px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amberlamp to-crimson text-ink font-mono font-bold text-xs sm:text-sm flex items-center gap-3">
+                        <span>play.koombiyorp.lk</span>
+                        <i class="fa-regular fa-copy"></i>
                     </button>
+                    <a href="#blueprint" class="px-5 py-3.5 rounded-2xl monograph-card hover:border-amberlamp/70 font-display font-bold text-xs uppercase tracking-wider text-white transition">
+                        Inspect Blueprint
+                    </a>
+                    <a href="#whitelist" class="px-5 py-3.5 rounded-2xl monograph-card hover:border-emerald/70 font-display font-bold text-xs uppercase tracking-wider text-emerald transition">
+                        Get Whitelisted
+                    </a>
                 </div>
             </div>
 
-            <!-- Right Framed Logo Showcase Column (5 cols) -->
-            <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                <div class="relative w-full max-w-md hud-frame p-6 sm:p-8 rounded-3xl bento-card">
-                    <!-- Decorative Top HUD Readout -->
-                    <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-zinc-500 uppercase mb-6">
-                        <span>UNIT // KMB-01</span>
-                        <span class="text-crimson flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>REC</span>
+            <!-- Monograph Logo Plate -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-72 h-72 sm:w-96 sm:h-96 monograph-card rounded-[2.5rem] p-6 flex flex-col items-center justify-center border-amberlamp/35">
+                    <div class="absolute inset-4 rounded-[2rem] border border-dashed border-lotus/40 pointer-events-none"></div>
+                    <img
+                        src="kuumbiyo_logo.png"
+                        alt="Koombiyo City RP Centerpiece"
+                        class="relative z-10 w-full h-full object-contain koombiyo-logo drop-shadow-[0_22px_40px_rgba(0,0,0,0.9)]"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 300%22%3E%3Crect width=%22300%22 height=%22300%22 rx=%2236%22 fill=%22%230c0d13%22/%3E%3Ctext x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f5a623%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2238%22%3EKOOMBIYO%3C/text%3E%3C/svg%3E';"
+                    >
+                    <span class="relative z-10 mt-2 font-mono text-[10px] tracking-[0.26em] text-zinc-400 uppercase">
+                        PLATE 01 // 6.9271° N, 79.8612° E
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive SVG / Canvas Colombo City Blueprint Explorer -->
+    <section id="blueprint" class="relative py-20 px-4 sm:px-6 z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.25em] text-lotus uppercase">Interactive Sector Radar</span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white mt-1">
+                        Colombo Blueprint Map
+                    </h2>
+                </div>
+                <p class="font-mono text-xs text-zinc-400">Click any beacon node to inspect lore &amp; RP mechanics</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Interactive SVG Blueprint -->
+                <div class="lg:col-span-7 monograph-card rounded-[2rem] p-4 sm:p-6 border-amberlamp/30 relative overflow-hidden">
+                    <svg id="colomboSvgMap" viewBox="0 0 760 430" class="w-full h-auto rounded-2xl bg-ink/80 border border-white/10">
+                        <!-- Coastline & Beira Lake -->
+                        <path d="M0,0 L170,0 C145,120 155,260 120,430 L0,430 Z" fill="rgba(245,166,35,0.05)" stroke="rgba(245,166,35,0.35)" stroke-width="1.5"/>
+                        <ellipse cx="430" cy="235" rx="95" ry="52" fill="rgba(217,70,239,0.08)" stroke="rgba(217,70,239,0.35)" stroke-dasharray="5 5"/>
+                        <!-- Transit Routes -->
+                        <path d="M135,115 L360,150 L495,180 L645,130" fill="none" stroke="rgba(255,36,66,0.55)" stroke-width="2.5" stroke-dasharray="8 6"/>
+                        <path d="M130,335 L335,285 L495,180 L620,330" fill="none" stroke="rgba(16,185,129,0.5)" stroke-width="2.5" stroke-dasharray="8 6"/>
+                        <!-- Grid Labels -->
+                        <text x="26" y="34" fill="rgba(245,166,35,0.65)" font-family="JetBrains Mono" font-size="11">INDIAN OCEAN // GALLE FACE</text>
+                        <text x="385" y="239" fill="rgba(217,70,239,0.75)" font-family="JetBrains Mono" font-size="11">BEIRA LAKE</text>
+
+                        <!-- Node 1: Lotus Tower -->
+                        <g class="map-node cursor-pointer" data-sector="lotus" transform="translate(495,180)">
+                            <circle r="24" fill="rgba(217,70,239,0.18)" stroke="#d946ef" stroke-width="2"/>
+                            <circle r="6" fill="#d946ef"/>
+                            <text y="-32" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="11" font-weight="700">LOTUS TOWER</text>
+                        </g>
+
+                        <!-- Node 2: Clock Tower / Fort -->
+                        <g class="map-node cursor-pointer" data-sector="fort" transform="translate(230,130)">
+                            <circle r="21" fill="rgba(245,166,35,0.18)" stroke="#f5a623" stroke-width="2"/>
+                            <circle r="6" fill="#f5a623"/>
+                            <text y="-29" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="11" font-weight="700">CLOCK TOWER / FORT</text>
+                        </g>
+
+                        <!-- Node 3: Pettah Transit Hub -->
+                        <g class="map-node cursor-pointer" data-sector="pettah" transform="translate(635,135)">
+                            <circle r="21" fill="rgba(255,36,66,0.18)" stroke="#ff2442" stroke-width="2"/>
+                            <circle r="6" fill="#ff2442"/>
+                            <text y="-29" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="11" font-weight="700">PETTAH BUS HUB</text>
+                        </g>
+
+                        <!-- Node 4: Galle Face Turf -->
+                        <g class="map-node cursor-pointer" data-sector="galleface" transform="translate(155,325)">
+                            <circle r="21" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"/>
+                            <circle r="6" fill="#10b981"/>
+                            <text y="38" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="11" font-weight="700">GALLE FACE TURF</text>
+                        </g>
+
+                        <!-- Node 5: Armory Safehouse -->
+                        <g class="map-node cursor-pointer" data-sector="armory" transform="translate(605,335)">
+                            <circle r="21" fill="rgba(255,36,66,0.22)" stroke="#f5a623" stroke-width="2"/>
+                            <circle r="6" fill="#f5a623"/>
+                            <text y="38" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="11" font-weight="700">ARMORY SAFEHOUSE</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Inspector Panel -->
+                <div class="lg:col-span-5 monograph-card rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between border-lotus/30">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs uppercase mb-3">
+                            <span id="sectorCoords" class="text-lotus">GRID // E4-LOTUS</span>
+                            <span id="sectorThreat" class="text-crimson font-bold">THREAT: HIGH</span>
+                        </div>
+                        <h3 id="sectorTitle" class="font-display font-black text-2xl sm:text-3xl text-white uppercase">
+                            Lotus Tower Spire
+                        </h3>
+                        <p id="sectorLore" class="text-zinc-300 text-sm leading-relaxed mt-3">
+                            Colombo's neon landmark rebuilt block-for-block in Minecraft. Features helipads, syndicate summit rooms, radar relays, and rooftop extraction zones.
+                        </p>
                     </div>
 
-                    <!-- Official Server Logo -->
-                    <div class="relative aspect-square flex items-center justify-center animate-float">
-                        <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-amberlamp/20 to-crimson/20 blur-3xl"></div>
-                        <img src="kuumbiyo_logo.png" alt="Koombiyo City RP Official Logo" class="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_45px_rgba(0,0,0,0.85)] logo-img" onerror="this.onerror=null; this.src='https://placehold.co/500x500/0e0e12/f5a623?text=KOOMBIYO+RP';">
-                    </div>
-
-                    <!-- Bottom Telemetry Row -->
-                    <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-2 font-mono text-center">
-                        <div>
-                            <span class="block text-sm font-bold text-offwhite">1:1</span>
-                            <span class="text-[9px] tracking-widest text-zinc-500 uppercase">Colombo</span>
+                    <div class="mt-6 pt-5 border-t border-white/10 space-y-3 font-mono text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500 uppercase">Primary RP</span>
+                            <span id="sectorRp" class="text-white font-bold">Syndicate &amp; Heli Ops</span>
                         </div>
-                        <div class="border-x border-white/10">
-                            <span class="block text-sm font-bold text-amberlamp">85+</span>
-                            <span class="text-[9px] tracking-widest text-zinc-500 uppercase">Vehicles</span>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500 uppercase">Gear Focus</span>
+                            <span id="sectorGear" class="text-amberlamp font-bold">Snipers &amp; Plate Armor</span>
                         </div>
-                        <div>
-                            <span class="block text-sm font-bold text-crimson">60+</span>
-                            <span class="text-[9px] tracking-widest text-zinc-500 uppercase">Weapons</span>
+                        <div class="flex justify-between">
+                            <span class="text-zinc-500 uppercase">Transit Link</span>
+                            <span id="sectorTransit" class="text-emerald font-bold">CTB Route 138 / Heli</span>
                         </div>
                     </div>
                 </div>
@@ -429,602 +356,548 @@
         </div>
     </section>
 
-    <!-- ==========================================
-         KINETIC ANGLED MARQUEE TICKER
-    =========================================== -->
-    <div class="relative z-20 py-10 overflow-hidden">
-        <div class="marquee-wrapper bg-gradient-to-r from-amberlamp via-offwhite to-amberlamp py-3.5 shadow-[0_10px_40px_rgba(245,166,35,0.2)]">
-            <div class="marquee-track font-display font-black text-xs sm:text-sm tracking-[0.22em] text-noir uppercase flex items-center gap-10 pr-10">
-                <span>Real Colombo City Map</span><span>★</span>
-                <span>Lotus Tower District</span><span>★</span>
-                <span>Custom Guns & Cars</span><span>★</span>
-                <span>GTA 5 Style RP</span><span>★</span>
-                <span>play.koombiyorp.lk</span><span>★</span>
-                <span>Real Colombo City Map</span><span>★</span>
-                <span>Lotus Tower District</span><span>★</span>
-                <span>Custom Guns & Cars</span><span>★</span>
-                <span>GTA 5 Style RP</span><span>★</span>
-                <span>play.koombiyorp.lk</span><span>★</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         02. INTERACTIVE COLOMBO CITY MAP & BENTO
-    =========================================== -->
-    <section id="colombo" class="relative z-10 py-24 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
-            <div>
-                <span class="font-mono text-xs tracking-[0.3em] text-amberlamp uppercase block mb-3">02 // Interactive District Explorer</span>
-                <h2 class="font-display font-black text-3xl sm:text-5xl text-offwhite uppercase tracking-tight leading-none">
-                    Real Colombo <span class="text-crimson">City Map</span>
-                </h2>
-            </div>
-            <p class="text-zinc-400 text-sm max-w-md leading-relaxed">
-                Select a sector below to inspect the handcrafted Sri Lankan landmarks, transit routes, and tactical underground systems built inside Minecraft.
-            </p>
-        </div>
-
-        <!-- District Switcher Tabs -->
-        <div class="flex flex-wrap gap-2.5 mb-8 reveal" id="districtTabs">
-            <button data-district="lotus" class="district-btn active px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-amberlamp text-noir font-bold transition">
-                01. Lotus Tower
-            </button>
-            <button data-district="clock" class="district-btn px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition">
-                02. Old Parliament
-            </button>
-            <button data-district="transit" class="district-btn px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition">
-                03. Red Bus & Pettah
-            </button>
-            <button data-district="arsenal" class="district-btn px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-crimson/50 transition">
-                04. Tactical Arsenal
-            </button>
-        </div>
-
-        <!-- Interactive Bento Display -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
-            <!-- Primary District Spotlight (8 cols) -->
-            <div class="lg:col-span-8 bento-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
-                <div class="flex items-center justify-between font-mono text-xs text-zinc-400 uppercase tracking-widest">
-                    <span id="distCode" class="text-amberlamp">SEC-01 // 6.9270° N</span>
-                    <span id="distThreat" class="px-3 py-1 rounded-full bg-crimson/15 border border-crimson/35 text-crimson">High Profile Zone</span>
+    <!-- Armory Shop Section -->
+    <section id="shop" class="relative py-20 px-4 sm:px-6 z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.25em] text-crimson uppercase">Underground Catalog</span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white mt-1">
+                        Koombiyo Shop
+                    </h2>
                 </div>
 
-                <div id="distContent" class="my-8 transition-opacity duration-300">
-                    <h3 id="distTitle" class="font-display font-black text-2xl sm:text-4xl text-offwhite uppercase mb-4">Lotus Tower District</h3>
-                    <p id="distDesc" class="text-zinc-300 text-base leading-relaxed max-w-2xl">
-                        Towering over the night skyline of Koombiyo City, Nelum Kuluna serves as the central landmark for high-altitude meets, VIP penthouses, rooftop syndicate negotiations, and panoramic views of Beira Lake.
-                    </p>
-                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div id="shopTabs" class="flex flex-wrap gap-1.5 font-mono text-xs">
+                        <button data-cat="all" class="shop-tab px-3.5 py-2 rounded-full bg-white text-ink font-bold">All</button>
+                        <button data-cat="ranks" class="shop-tab px-3.5 py-2 rounded-full monograph-card text-zinc-300 hover:text-white">Ranks</button>
+                        <button data-cat="cars" class="shop-tab px-3.5 py-2 rounded-full monograph-card text-zinc-300 hover:text-white">Vehicles</button>
+                        <button data-cat="guns" class="shop-tab px-3.5 py-2 rounded-full monograph-card text-zinc-300 hover:text-white">Weapons</button>
+                        <button data-cat="armor" class="shop-tab px-3.5 py-2 rounded-full monograph-card text-zinc-300 hover:text-white">Armor</button>
+                        <button data-cat="starter" class="shop-tab px-3.5 py-2 rounded-full monograph-card text-zinc-300 hover:text-white">Starter</button>
+                    </div>
 
-                <div id="distTags" class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-zinc-300 uppercase">VIP Skyline</span>
-                    <span class="px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-zinc-300 uppercase">Beira Lakefront</span>
-                    <span class="px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-zinc-300 uppercase">Heist Vantage</span>
+                    <div class="inline-flex p-1 rounded-full monograph-card font-mono text-xs">
+                        <button id="currLkr" onclick="setCurrency('LKR')" class="px-3 py-1 rounded-full bg-amberlamp text-ink font-bold">LKR</button>
+                        <button id="currUsd" onclick="setCurrency('USD')" class="px-3 py-1 rounded-full text-zinc-300">USD</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Stacked Mini Bento Cards (4 cols) -->
-            <div class="lg:col-span-4 flex flex-col gap-6">
-                <div class="bento-card rounded-3xl p-7 flex-1 flex flex-col justify-between">
-                    <div class="w-11 h-11 rounded-2xl bg-amberlamp/15 border border-amberlamp/35 flex items-center justify-center text-amberlamp text-lg mb-4">
-                        <i class="fa-solid fa-crosshairs"></i>
+            <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </section>
+
+    <!-- Staff Dossier Section -->
+    <section id="staff" class="relative py-20 px-4 sm:px-6 z-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs tracking-[0.25em] text-amberlamp uppercase">Command Hierarchy</span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl uppercase text-white mt-1">
+                        Staff Dossier
+                    </h2>
+                </div>
+                <span class="font-mono text-xs text-zinc-400 uppercase tracking-widest">4 Clearance Tiers</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Owner: Vilgrax -->
+                <div class="monograph-card rounded-3xl p-6 text-center border-amberlamp/55 flex flex-col items-center justify-between">
+                    <div class="w-full flex items-center justify-between font-mono text-[10px] text-amberlamp uppercase">
+                        <span>#001</span>
+                        <span><i class="fa-solid fa-crown mr-1"></i>OWNER</span>
+                    </div>
+                    <div class="relative w-28 h-28 my-4 flex items-center justify-center">
+                        <div class="absolute inset-0 rounded-full halo-ring bg-gradient-to-tr from-crimson via-amberlamp to-lotus p-[3px]">
+                            <div class="w-full h-full rounded-full bg-ink"></div>
+                        </div>
+                        <img
+                            src="favicon.png"
+                            alt="Vilgrax"
+                            class="relative z-10 w-24 h-24 rounded-full object-cover border-2 border-ink"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%23ff2442%22/%3E%3Ctext x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2246%22%3EV%3C/text%3E%3C/svg%3E';"
+                        >
                     </div>
                     <div>
-                        <h4 class="font-display font-bold text-lg text-offwhite uppercase">Custom Guns & Armor</h4>
-                        <p class="text-zinc-400 text-sm mt-2 leading-relaxed">ARs, SMGs, Sniper Rifles, suppressors, and Kevlar vests with custom 3D ballistics.</p>
+                        <span class="px-3 py-0.5 rounded-full bg-amberlamp text-ink font-mono text-[10px] font-bold uppercase">Owner</span>
+                        <h3 class="font-display font-black text-2xl text-white mt-2">Vilgrax</h3>
+                        <p class="text-zinc-400 text-xs mt-1">Founder &amp; lead architect of Koombiyo Colombo RP.</p>
                     </div>
                 </div>
-                <div class="bento-card rounded-3xl p-7 flex-1 flex flex-col justify-between">
-                    <div class="w-11 h-11 rounded-2xl bg-crimson/15 border border-crimson/35 flex items-center justify-center text-crimson text-lg mb-4">
-                        <i class="fa-solid fa-car-side"></i>
+
+                <!-- Unknown: Head Admin -->
+                <div class="monograph-card rounded-3xl p-6 text-center flex flex-col items-center justify-between">
+                    <div class="w-full flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
+                        <span>#002</span>
+                        <span class="text-crimson">CLASSIFIED</span>
                     </div>
+                    <div class="w-24 h-24 my-5 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-zinc-400 text-3xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <div class="w-full">
+                        <span class="px-3 py-0.5 rounded-full bg-white/10 text-zinc-300 font-mono text-[10px] uppercase">Head Admin</span>
+                        <h3 class="font-display font-bold text-xl text-white mt-2">Unknown</h3>
+                        <div class="h-2.5 w-full rounded redacted-bar mt-3"></div>
+                    </div>
+                </div>
+
+                <!-- Unknown: Lead Developer -->
+                <div class="monograph-card rounded-3xl p-6 text-center flex flex-col items-center justify-between">
+                    <div class="w-full flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
+                        <span>#003</span>
+                        <span class="text-crimson">CLASSIFIED</span>
+                    </div>
+                    <div class="w-24 h-24 my-5 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-zinc-400 text-3xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <div class="w-full">
+                        <span class="px-3 py-0.5 rounded-full bg-white/10 text-zinc-300 font-mono text-[10px] uppercase">Lead Developer</span>
+                        <h3 class="font-display font-bold text-xl text-white mt-2">Unknown</h3>
+                        <div class="h-2.5 w-full rounded redacted-bar mt-3"></div>
+                    </div>
+                </div>
+
+                <!-- Unknown: Moderator -->
+                <div class="monograph-card rounded-3xl p-6 text-center flex flex-col items-center justify-between">
+                    <div class="w-full flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
+                        <span>#004</span>
+                        <span class="text-crimson">CLASSIFIED</span>
+                    </div>
+                    <div class="w-24 h-24 my-5 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-zinc-400 text-3xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <div class="w-full">
+                        <span class="px-3 py-0.5 rounded-full bg-white/10 text-zinc-300 font-mono text-[10px] uppercase">Moderator</span>
+                        <h3 class="font-display font-bold text-xl text-white mt-2">Unknown</h3>
+                        <div class="h-2.5 w-full rounded redacted-bar mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Whitelist Clearance Terminal -->
+    <section id="whitelist" class="relative py-20 px-4 sm:px-6 z-10">
+        <div class="max-w-4xl mx-auto">
+            <div class="monograph-card rounded-[2rem] p-6 sm:p-10 border-emerald/35">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-white/10">
                     <div>
-                        <h4 class="font-display font-bold text-lg text-offwhite uppercase">Exotic Cars & CTB Buses</h4>
-                        <p class="text-zinc-400 text-sm mt-2 leading-relaxed">Drift imports, armored heist rigs, and iconic red Colombo buses across real streets.</p>
+                        <span class="font-mono text-xs tracking-[0.25em] text-emerald uppercase">Entry Clearance Terminal</span>
+                        <h2 class="font-display font-black text-3xl sm:text-4xl uppercase text-white mt-1">
+                            Whitelist Application
+                        </h2>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================
-         03. TACTICAL SHOP (LUXURY CATALOG)
-    =========================================== -->
-    <section id="shop" class="relative z-10 py-24 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
-            <div>
-                <span class="font-mono text-xs tracking-[0.3em] text-crimson uppercase block mb-3">03 // Underground Catalog</span>
-                <h2 class="font-display font-black text-3xl sm:text-5xl text-offwhite uppercase tracking-tight leading-none">
-                    Armory & <span class="text-amberlamp">Shop</span>
-                </h2>
-            </div>
-
-            <!-- LKR / USD Currency Switch -->
-            <div class="inline-flex items-center p-1 rounded-full bg-surface border border-white/10 self-start md:self-auto">
-                <button id="currLkrBtn" onclick="setCurrency('LKR')" class="px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-amberlamp text-noir transition">LKR</button>
-                <button id="currUsdBtn" onclick="setCurrency('USD')" class="px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-offwhite transition">USD</button>
-            </div>
-        </div>
-
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap gap-2.5 mb-10 reveal" id="shopFilters">
-            <button data-category="all" class="shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-offwhite text-noir font-bold transition">All</button>
-            <button data-category="ranks" class="shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition">Ranks</button>
-            <button data-category="vehicles" class="shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition">Vehicles</button>
-            <button data-category="weapons" class="shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition">Weapons</button>
-            <button data-category="starter" class="shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition">Starter Packs</button>
-        </div>
-
-        <!-- Product Grid -->
-        <div id="shopGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-            <!-- Rendered dynamically by JS -->
-        </div>
-    </section>
-
-    <!-- ==========================================
-         04. CLASSIFIED STAFF DOSSIER
-    =========================================== -->
-    <section id="staff" class="relative z-10 py-24 px-4 sm:px-8 max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-            <span class="font-mono text-xs tracking-[0.3em] text-amberlamp uppercase block mb-3">04 // High Command</span>
-            <h2 class="font-display font-black text-3xl sm:text-5xl text-offwhite uppercase tracking-tight">
-                Classified <span class="text-crimson">Dossier</span>
-            </h2>
-            <p class="text-zinc-400 text-sm mt-3">Authorized personnel overseeing Koombiyo City RP operations and underworld balance.</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-            <!-- FLAGSHIP OWNER CARD: VILGRAX -->
-            <div class="bento-card rounded-3xl p-7 text-center border-amberlamp/40 shadow-[0_0_40px_-15px_rgba(245,166,35,0.3)] flex flex-col items-center">
-                <div class="w-full flex items-center justify-between font-mono text-[9px] tracking-[0.22em] text-amberlamp uppercase mb-5">
-                    <span>FILE // 001</span>
-                    <span class="flex items-center gap-1"><i class="fa-solid fa-crown"></i> OWNER</span>
+                    <span class="font-mono text-xs text-emerald uppercase">Intake Open</span>
                 </div>
 
-                <!-- Circular Avatar with Rotating Gradient Ring -->
-                <div class="relative w-28 h-28 flex items-center justify-center mb-5">
-                    <div class="absolute inset-0 rounded-full ring-spin bg-gradient-to-tr from-amberlamp via-crimson to-amberlamp p-[2.5px]">
-                        <div class="w-full h-full rounded-full bg-noir"></div>
+                <form id="whitelistForm" class="mt-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1.5">Minecraft Username *</label>
+                            <input type="text" id="wlUsername" required placeholder="Pasan_15" class="w-full bg-ink/90 border border-white/15 focus:border-emerald rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1.5">Discord Tag *</label>
+                            <input type="text" id="wlDiscord" required placeholder="pasan.cmb" class="w-full bg-ink/90 border border-white/15 focus:border-emerald rounded-xl px-4 py-3 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1.5">Age *</label>
+                            <input type="number" id="wlAge" min="13" max="99" required placeholder="18" class="w-full bg-ink/90 border border-white/15 focus:border-emerald rounded-xl px-4 py-3 text-sm font-mono text-white outline-none">
+                        </div>
                     </div>
-                    <img src="favicon.png" alt="Vilgrax — Owner" class="relative z-10 w-24 h-24 rounded-full object-cover border-2 border-noir" onerror="this.onerror=null; this.src='https://placehold.co/200x200/0e0e12/f5a623?text=VILGRAX';">
-                </div>
 
-                <span class="px-3.5 py-1 rounded-full bg-amberlamp text-noir font-mono text-[10px] font-bold uppercase tracking-widest mb-3">Founder & Owner</span>
-                <h3 class="font-display font-black text-2xl text-offwhite">Vilgrax</h3>
-                <p class="text-zinc-400 text-xs mt-3 leading-relaxed">
-                    Architect of Koombiyo City RP. Directing the real Colombo map vision, economy, and city lore.
-                </p>
-            </div>
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-[11px] text-zinc-400 mb-1.5">
+                            <span>RP BACKSTORY *</span>
+                            <span id="wlCount" class="text-amberlamp">0 / 500</span>
+                        </div>
+                        <textarea id="wlStory" rows="4" maxlength="500" required placeholder="Describe your character's arrival in Colombo City, faction goals, and roleplay style..." class="w-full bg-ink/90 border border-white/15 focus:border-emerald rounded-xl px-4 py-3 text-sm text-white outline-none resize-none"></textarea>
+                    </div>
 
-            <!-- HEAD ADMIN: UNKNOWN -->
-            <div class="bento-card rounded-3xl p-7 text-center flex flex-col items-center">
-                <div class="w-full flex items-center justify-between font-mono text-[9px] tracking-[0.22em] text-zinc-500 uppercase mb-5">
-                    <span>FILE // 002</span>
-                    <span class="text-crimson">REDACTED</span>
-                </div>
+                    <label class="flex items-start gap-3 text-xs sm:text-sm text-zinc-300 cursor-pointer">
+                        <input type="checkbox" required class="mt-1 w-4 h-4 accent-emerald rounded">
+                        <span>I agree to obey Koombiyo RP rules including FearRP, Value of Life, No RDM/VDM, and respectful voice/chat conduct.</span>
+                    </label>
 
-                <div class="w-24 h-24 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-500 text-3xl mb-5">
-                    <i class="fa-solid fa-user-secret"></i>
-                </div>
-
-                <span class="px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300 font-mono text-[10px] font-bold uppercase tracking-widest mb-3">Head Admin</span>
-                <h3 class="font-display font-bold text-xl text-offwhite">Unknown</h3>
-                <div class="w-full h-3 rounded-sm redacted-bar mt-3 mb-2"></div>
-                <p class="font-mono text-[10px] uppercase tracking-widest text-crimson">Identity Redacted</p>
-            </div>
-
-            <!-- LEAD DEVELOPER: UNKNOWN -->
-            <div class="bento-card rounded-3xl p-7 text-center flex flex-col items-center">
-                <div class="w-full flex items-center justify-between font-mono text-[9px] tracking-[0.22em] text-zinc-500 uppercase mb-5">
-                    <span>FILE // 003</span>
-                    <span class="text-crimson">REDACTED</span>
-                </div>
-
-                <div class="w-24 h-24 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-500 text-3xl mb-5">
-                    <i class="fa-solid fa-user-secret"></i>
-                </div>
-
-                <span class="px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300 font-mono text-[10px] font-bold uppercase tracking-widest mb-3">Lead Developer</span>
-                <h3 class="font-display font-bold text-xl text-offwhite">Unknown</h3>
-                <div class="w-full h-3 rounded-sm redacted-bar mt-3 mb-2"></div>
-                <p class="font-mono text-[10px] uppercase tracking-widest text-crimson">Identity Redacted</p>
-            </div>
-
-            <!-- MODERATOR: UNKNOWN -->
-            <div class="bento-card rounded-3xl p-7 text-center flex flex-col items-center">
-                <div class="w-full flex items-center justify-between font-mono text-[9px] tracking-[0.22em] text-zinc-500 uppercase mb-5">
-                    <span>FILE // 004</span>
-                    <span class="text-crimson">REDACTED</span>
-                </div>
-
-                <div class="w-24 h-24 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-500 text-3xl mb-5">
-                    <i class="fa-solid fa-user-secret"></i>
-                </div>
-
-                <span class="px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300 font-mono text-[10px] font-bold uppercase tracking-widest mb-3">Moderator</span>
-                <h3 class="font-display font-bold text-xl text-offwhite">Unknown</h3>
-                <div class="w-full h-3 rounded-sm redacted-bar mt-3 mb-2"></div>
-                <p class="font-mono text-[10px] uppercase tracking-widest text-crimson">Identity Redacted</p>
+                    <button type="submit" class="shimmer-btn w-full py-4 rounded-2xl bg-gradient-to-r from-emerald to-amberlamp text-ink font-display font-black text-xs sm:text-sm uppercase tracking-[0.2em]">
+                        Generate Clearance Pass
+                    </button>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- ==========================================
-         05. ENTRY CLEARANCE (WHITELIST)
-    =========================================== -->
-    <section id="whitelist" class="relative z-10 py-24 px-4 sm:px-8 max-w-4xl mx-auto">
-        <div class="text-center mb-12 reveal">
-            <span class="font-mono text-xs tracking-[0.3em] text-amberlamp uppercase block mb-3">05 // Immigration Protocol</span>
-            <h2 class="font-display font-black text-3xl sm:text-5xl text-offwhite uppercase tracking-tight">
-                Entry <span class="text-amberlamp">Clearance</span>
-            </h2>
-            <p class="text-zinc-400 text-sm mt-3">Complete your Colombo City Entry Clearance Dossier to unlock whitelist access.</p>
-        </div>
-
-        <form id="whitelistForm" class="bento-card hud-frame rounded-3xl p-7 sm:p-10 space-y-6 reveal">
-            <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-zinc-500 uppercase pb-4 border-b border-white/10">
-                <span>DOC // CMB-WL-2026</span>
-                <span class="text-amberlamp">Status: Accepting</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div>
-                    <label class="block font-mono text-[11px] uppercase tracking-widest text-zinc-400 mb-2">Minecraft IGN *</label>
-                    <input type="text" id="wlMcUser" required placeholder="e.g. Vilgrax_YT" class="w-full bg-noir/80 border border-white/10 focus:border-amberlamp rounded-xl px-4 py-3.5 text-offwhite text-sm outline-none transition">
-                </div>
-                <div>
-                    <label class="block font-mono text-[11px] uppercase tracking-widest text-zinc-400 mb-2">Discord Username *</label>
-                    <input type="text" id="wlDiscord" required placeholder="e.g. vilgrax" class="w-full bg-noir/80 border border-white/10 focus:border-amberlamp rounded-xl px-4 py-3.5 text-offwhite text-sm outline-none transition">
-                </div>
-            </div>
-
-            <div>
-                <label class="block font-mono text-[11px] uppercase tracking-widest text-zinc-400 mb-2">Age *</label>
-                <input type="number" id="wlAge" min="13" max="99" required placeholder="18" class="w-full sm:w-44 bg-noir/80 border border-white/10 focus:border-amberlamp rounded-xl px-4 py-3.5 text-offwhite text-sm outline-none transition font-mono">
-            </div>
-
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <label class="font-mono text-[11px] uppercase tracking-widest text-zinc-400">Character Backstory *</label>
-                    <span id="charCount" class="font-mono text-[11px] text-amberlamp">0 / 500</span>
-                </div>
-                <textarea id="wlStory" rows="4" maxlength="500" required placeholder="Who is your character in Colombo City? What drives them—business, law enforcement, or the underworld?" class="w-full bg-noir/80 border border-white/10 focus:border-amberlamp rounded-xl px-4 py-3.5 text-offwhite text-sm outline-none transition resize-none"></textarea>
-            </div>
-
-            <label class="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" required class="mt-1 w-4 h-4 accent-amberlamp rounded">
-                <span class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                    I confirm I will respect all Koombiyo City RP regulations including <strong class="text-offwhite">No RDM/VDM</strong>, <strong class="text-offwhite">FearRP</strong>, and <strong class="text-offwhite">Value of Life</strong>.
-                </span>
-            </label>
-
-            <button type="submit" class="shimmer-btn w-full py-4 rounded-full bg-amberlamp hover:bg-offwhite text-noir font-display font-bold text-xs uppercase tracking-[0.2em] transition shadow-[0_0_30px_rgba(245,166,35,0.25)]">
-                Issue Clearance Application
-            </button>
-        </form>
-    </section>
-
-    <!-- ==========================================
-         FOOTER
-    =========================================== -->
-    <footer class="relative z-10 border-t border-white/10 bg-noir/90 backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Footer -->
+    <footer class="relative border-t border-white/10 bg-folio/90 py-12 px-4 sm:px-6 z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <img src="kuumbiyo_logo.png" alt="Koombiyo RP" class="w-10 h-10 object-contain logo-img" onerror="this.onerror=null; this.src='https://placehold.co/100x100/0e0e12/f5a623?text=K';">
+                <img
+                    src="kuumbiyo_logo.png"
+                    alt="Koombiyo RP"
+                    class="w-10 h-10 object-contain koombiyo-logo"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect width=%2280%22 height=%2280%22 rx=%2216%22 fill=%22%230c0d13%22/%3E%3Ctext x=%2250%25%22 y=%2257%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23f5a623%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2234%22%3EK%3C/text%3E%3C/svg%3E';"
+                >
                 <div>
-                    <span class="font-display font-extrabold text-sm tracking-tight text-offwhite block">KOOMBIYO RP</span>
-                    <button onclick="copyServerIP()" class="font-mono text-[11px] text-amberlamp hover:text-offwhite transition">play.koombiyorp.lk <i class="fa-regular fa-copy ml-1"></i></button>
+                    <p class="font-display font-bold text-sm text-white uppercase">Koombiyo RP — Colombo City</p>
+                    <p class="font-mono text-xs text-zinc-400">IP: play.koombiyorp.lk • Not affiliated with Mojang or Rockstar Games.</p>
                 </div>
-            </div>
-
-            <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500 text-center">
-                © 2026 Koombiyo City RP • Live the Colombo Life
             </div>
 
             <div class="flex items-center gap-3">
-                <a href="#" onclick="showToast('Discord: discord.gg/koombiyorp', 'fa-brands fa-discord'); return false;" class="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 hover:border-amberlamp hover:text-amberlamp flex items-center justify-center text-zinc-300 transition"><i class="fa-brands fa-discord"></i></a>
-                <a href="#" onclick="showToast('TikTok: @koombiyorp', 'fa-brands fa-tiktok'); return false;" class="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 hover:border-amberlamp hover:text-amberlamp flex items-center justify-center text-zinc-300 transition"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="#" onclick="showToast('YouTube: Koombiyo City RP', 'fa-brands fa-youtube'); return false;" class="w-10 h-10 rounded-full bg-white/[0.04] border border-white/10 hover:border-crimson hover:text-crimson flex items-center justify-center text-zinc-300 transition"><i class="fa-brands fa-youtube"></i></a>
+                <button onclick="document.getElementById('copyIpBtn').click()" class="monograph-card hover:border-amberlamp/60 px-4 py-2 rounded-full font-mono text-xs text-amberlamp transition">
+                    Copy IP
+                </button>
+                <a href="#hero" class="monograph-card hover:border-crimson/60 px-4 py-2 rounded-full font-mono text-xs text-zinc-300 transition">
+                    Back to Top
+                </a>
             </div>
         </div>
     </footer>
 
-    <!-- ==========================================
-         SLIDE-OUT CART DRAWER
-    =========================================== -->
-    <div id="cartOverlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[70] hidden opacity-0 transition-opacity duration-300"></div>
-    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-noir border-l border-white/10 z-[80] transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+    <!-- Slide-Over Armory Bag Drawer -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[110] hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-ink border-l border-white/15 z-[120] translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
             <div>
                 <span class="font-mono text-[10px] tracking-[0.25em] text-amberlamp uppercase block">Armory Bag</span>
-                <h3 class="font-display font-bold text-lg text-offwhite uppercase">Your Cart</h3>
+                <h3 class="font-display font-bold text-lg text-white uppercase">Your Cart</h3>
             </div>
-            <button id="cartCloseBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-crimson text-zinc-300 hover:text-white flex items-center justify-center transition">
+            <button id="cartCloseBtn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-crimson flex items-center justify-center text-white transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+        <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
-        <div class="p-6 border-t border-white/10 bg-surface space-y-4">
-            <div>
-                <label class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400 mb-1.5">Minecraft IGN (Delivery)</label>
-                <input type="text" id="cartMcUser" placeholder="Exact in-game username" class="w-full bg-noir border border-white/15 focus:border-amberlamp rounded-xl px-4 py-3 text-offwhite text-sm outline-none">
+        <div class="p-5 border-t border-white/10 space-y-3">
+            <input type="text" id="cartIgn" placeholder="Minecraft Username (for delivery)" class="w-full bg-folio border border-white/15 focus:border-amberlamp rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+            <div class="flex items-center justify-between font-mono">
+                <span class="text-xs uppercase text-zinc-400">Total</span>
+                <span id="cartTotal" class="text-lg font-bold text-amberlamp">LKR 0</span>
             </div>
-            <div class="flex items-center justify-between font-mono text-base">
-                <span class="text-zinc-400 uppercase text-xs tracking-widest">Total</span>
-                <span id="cartTotal" class="text-amberlamp font-bold text-lg">LKR 0</span>
-            </div>
-            <button id="checkoutBtn" class="shimmer-btn w-full py-3.5 rounded-full bg-amberlamp hover:bg-offwhite text-noir font-display font-bold uppercase tracking-widest text-xs transition">
-                Complete Order
+            <button id="checkoutBtn" class="shimmer-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-crimson to-amberlamp text-ink font-display font-black text-xs uppercase tracking-widest">
+                Checkout Order
             </button>
         </div>
     </aside>
 
-    <!-- ==========================================
-         CLEARANCE / ORDER CONFIRMATION MODAL
-    =========================================== -->
-    <div id="infoModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-        <div id="infoModalBox" class="bg-surface hud-frame border border-amberlamp/40 rounded-3xl max-w-md w-full p-8 text-center shadow-2xl transform scale-95 transition-transform duration-300">
-            <div class="w-16 h-16 mx-auto rounded-full bg-amberlamp/15 border border-amberlamp/40 flex items-center justify-center text-amberlamp text-2xl mb-5">
-                <i class="fa-solid fa-check"></i>
+    <!-- Clearance / Order Modal -->
+    <div id="passModal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="monograph-card border-emerald/50 rounded-3xl max-w-md w-full p-7 text-center">
+            <div class="w-14 h-14 mx-auto rounded-full bg-emerald/15 border border-emerald/40 flex items-center justify-center text-emerald text-2xl mb-4">
+                <i class="fa-solid fa-shield-check"></i>
             </div>
-            <h3 id="modalTitle" class="font-display font-black text-2xl text-offwhite uppercase">Confirmed</h3>
-            <p id="modalDesc" class="text-zinc-400 text-sm mt-3 leading-relaxed"></p>
-            <div id="modalRefBox" class="mt-5 p-3.5 rounded-xl bg-noir border border-white/10 font-mono text-amberlamp tracking-[0.2em] text-sm font-bold"></div>
-            <button onclick="closeModal()" class="mt-6 w-full py-3.5 rounded-full bg-offwhite hover:bg-amberlamp text-noir font-display font-bold text-xs uppercase tracking-widest transition">
-                Acknowledge
+            <h3 id="modalTitle" class="font-display font-black text-2xl text-white uppercase">Confirmed</h3>
+            <p id="modalMsg" class="text-zinc-300 text-sm mt-2"></p>
+            <div id="modalId" class="mt-4 p-3 rounded-xl bg-ink border border-white/10 font-mono text-amberlamp font-bold tracking-[0.2em] text-sm"></div>
+            <button onclick="closePassModal()" class="mt-5 w-full py-3 rounded-2xl bg-white hover:bg-amberlamp text-ink font-display font-bold text-xs uppercase tracking-widest transition">
+                Done
             </button>
         </div>
     </div>
 
     <script>
-        // --- 1. Volumetric Bokeh Canvas Background (Colombo Night Streetlamps) ---
-        (function initBokeh() {
-            const canvas = document.getElementById('bokehCanvas');
-            const ctx = canvas.getContext('2d');
-            let w, h;
-            const orbs = [];
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
+        // Optional Web Audio API Synth Feedback
+        let synthEnabled = false;
+        let audioCtx = null;
+        function playTone(freq = 520, duration = 0.06) {
+            if (!synthEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (_) {}
+        }
 
-            for (let i = 0; i < 16; i++) {
-                orbs.push({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    r: Math.random() * 140 + 70,
-                    vx: (Math.random() - 0.5) * 0.25,
-                    vy: (Math.random() - 0.5) * 0.25,
-                    color: i % 3 === 0 ? 'rgba(255, 31, 61, 0.085)' : 'rgba(245, 166, 35, 0.075)'
-                });
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, w, h);
-                for (const o of orbs) {
-                    o.x += o.vx;
-                    o.y += o.vy;
-                    if (o.x < -o.r) o.x = w + o.r;
-                    if (o.x > w + o.r) o.x = -o.r;
-                    if (o.y < -o.r) o.y = h + o.r;
-                    if (o.y > h + o.r) o.y = -o.r;
-
-                    const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
-                    grad.addColorStop(0, o.color);
-                    grad.addColorStop(1, 'transparent');
-                    ctx.fillStyle = grad;
-                    ctx.beginPath();
-                    ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
-
-        // --- 2. Global Cursor Glow + Bento Card Spotlight ---
-        const cursorGlow = document.getElementById('cursorGlow');
-        document.addEventListener('mousemove', (e) => {
-            if (cursorGlow) {
-                cursorGlow.style.left = e.clientX + 'px';
-                cursorGlow.style.top = e.clientY + 'px';
-            }
-            document.querySelectorAll('.bento-card').forEach(card => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-                card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
-            });
+        const synthToggleBtn = document.getElementById('synthToggleBtn');
+        synthToggleBtn.addEventListener('click', () => {
+            synthEnabled = !synthEnabled;
+            document.getElementById('synthIcon').className = synthEnabled
+                ? 'fa-solid fa-wave-square text-lotus'
+                : 'fa-solid fa-wave-square text-zinc-400';
+            document.getElementById('synthLabel').textContent = synthEnabled ? 'Synth On' : 'Synth Off';
+            if (synthEnabled) playTone(660, 0.12);
+            showToast(synthEnabled ? 'Web Audio synth enabled' : 'Web Audio synth muted', 'fa-solid fa-wave-square');
         });
 
-        // --- 3. Local Logo Preview Upload ---
-        document.getElementById('logoFileInput').addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                document.querySelectorAll('.logo-img').forEach(img => img.src = ev.target.result);
-                showToast('Custom logo preview applied');
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // --- 4. Toast Notification ---
+        // Toast Helper
         let toastTimer;
         function showToast(msg, icon = 'fa-solid fa-circle-check') {
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').textContent = msg;
-            document.getElementById('toastIcon').className = `${icon} text-amberlamp text-base`;
-            toast.classList.remove('translate-y-24', 'opacity-0');
+            document.getElementById('toastIcon').className = `${icon} text-amberlamp text-xs`;
+            toast.classList.remove('-translate-y-6', 'opacity-0');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3000);
+            toastTimer = setTimeout(() => toast.classList.add('-translate-y-6', 'opacity-0'), 2500);
         }
 
-        // --- 5. Copy Server IP ---
-        function copyServerIP() {
-            const temp = document.createElement('textarea');
-            temp.value = 'play.koombiyorp.lk';
-            document.body.appendChild(temp);
-            temp.select();
+        // Live Logo Uploader
+        const swapLogoBtn = document.getElementById('swapLogoBtn');
+        const logoFileInput = document.getElementById('logoFileInput');
+        swapLogoBtn.addEventListener('click', () => { playTone(580); logoFileInput.click(); });
+        logoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            document.querySelectorAll('.koombiyo-logo').forEach(img => { img.src = url; });
+            showToast('Custom logo previewed across site', 'fa-solid fa-image');
+        });
+
+        // Copy Server IP
+        document.getElementById('copyIpBtn').addEventListener('click', () => {
+            playTone(720);
+            const ta = document.createElement('textarea');
+            ta.value = 'play.koombiyorp.lk';
+            document.body.appendChild(ta);
+            ta.select();
             document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('Copied IP: play.koombiyorp.lk', 'fa-solid fa-terminal');
+            document.body.removeChild(ta);
+            showToast('Copied IP: play.koombiyorp.lk', 'fa-solid fa-copy');
+        });
+
+        // Self-Drawing SVG Blueprint Spine
+        const spineDrawPath = document.getElementById('spineDrawPath');
+        function updateSpine() {
+            if (!spineDrawPath) return;
+            const len = spineDrawPath.getTotalLength();
+            spineDrawPath.style.strokeDasharray = len;
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+            spineDrawPath.style.strokeDashoffset = len * (1 - progress);
         }
+        updateSpine();
+        window.addEventListener('scroll', updateSpine, { passive: true });
 
-        // --- 6. Mobile Menu ---
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+        // 5-Layer Colombo Parallax Canvas (Scroll + Pointer Velocity)
+        const pCanvas = document.getElementById('colomboParallaxCanvas');
+        const pctx = pCanvas.getContext('2d');
+        let pointerX = 0.5, pointerY = 0.5, lastPointerX = 0.5, pointerVel = 0;
 
-        // --- 7. IntersectionObserver Scroll Reveals ---
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-            });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        function resizeParallax() {
+            const rect = pCanvas.parentElement.getBoundingClientRect();
+            pCanvas.width = Math.max(1, Math.floor(rect.width));
+            pCanvas.height = Math.max(1, Math.floor(rect.height));
+        }
+        resizeParallax();
+        window.addEventListener('resize', resizeParallax);
 
-        // --- 8. Interactive Colombo District Switcher ---
-        const districts = {
+        window.addEventListener('pointermove', (e) => {
+            const nx = e.clientX / Math.max(1, window.innerWidth);
+            pointerVel = (nx - lastPointerX) * 180;
+            lastPointerX = nx;
+            pointerX = nx;
+            pointerY = e.clientY / Math.max(1, window.innerHeight);
+        }, { passive: true });
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let tick = 0;
+
+        function drawColomboParallax() {
+            if (!prefersReduced) tick += 0.015;
+            pointerVel *= 0.92;
+            const w = pCanvas.width, h = pCanvas.height;
+            const scrollShift = window.scrollY * 0.14;
+            const px = (pointerX - 0.5) * 48 + pointerVel;
+
+            pctx.clearRect(0, 0, w, h);
+
+            // Layer 1: Streetlamp & Lotus glow
+            const glow = pctx.createRadialGradient(w * 0.72 + px * 0.2, h * 0.35, 10, w * 0.72, h * 0.35, w * 0.45);
+            glow.addColorStop(0, 'rgba(217, 70, 239, 0.18)');
+            glow.addColorStop(0.55, 'rgba(245, 166, 35, 0.08)');
+            glow.addColorStop(1, 'rgba(6, 6, 9, 0)');
+            pctx.fillStyle = glow;
+            pctx.fillRect(0, 0, w, h);
+
+            // Layer 2: Galle Face coastline horizon
+            const horizon = h * 0.76 - scrollShift * 0.25;
+            pctx.fillStyle = 'rgba(245, 166, 35, 0.09)';
+            pctx.fillRect(0, horizon, w, 2);
+
+            // Layer 3: Colombo Skyline silhouettes
+            pctx.fillStyle = 'rgba(18, 20, 30, 0.92)';
+            for (let i = 0; i < 18; i++) {
+                const bw = 42 + (i % 3) * 18;
+                const bh = 65 + ((i * 37) % 135);
+                const bx = ((i * 88 + px * 0.55) % (w + 140)) - 70;
+                pctx.fillRect(bx, horizon - bh, bw, bh);
+            }
+
+            // Layer 4: Lotus Tower Spire & Old Parliament Clock Tower
+            const lx = w * 0.74 + px * 0.85;
+            pctx.strokeStyle = 'rgba(217, 70, 239, 0.55)';
+            pctx.lineWidth = 3;
+            pctx.beginPath(); pctx.moveTo(lx, horizon); pctx.lineTo(lx, horizon - 230); pctx.stroke();
+            pctx.fillStyle = 'rgba(245, 166, 35, 0.65)';
+            pctx.beginPath(); pctx.ellipse(lx, horizon - 195, 16, 28, 0, 0, Math.PI * 2); pctx.fill();
+
+            // Layer 5: Moving Red CTB Buses & Taillight Trails
+            for (let b = 0; b < 4; b++) {
+                const busX = ((tick * (75 + b * 25) + b * 280 + px * 1.3) % (w + 220)) - 110;
+                const busY = horizon + 18 + b * 16;
+                pctx.fillStyle = 'rgba(255, 36, 66, 0.75)';
+                pctx.fillRect(busX, busY, 44, 10);
+                pctx.fillStyle = 'rgba(245, 166, 35, 0.5)';
+                pctx.fillRect(busX - 28, busY + 4, 24, 2);
+            }
+
+            requestAnimationFrame(drawColomboParallax);
+        }
+        drawColomboParallax();
+
+        // Interactive Colombo Blueprint Explorer Data
+        const sectors = {
             lotus: {
-                code: 'SEC-01 // 6.9270° N',
-                threat: 'High Profile Zone',
-                title: 'Lotus Tower District',
-                desc: 'Towering over the night skyline of Koombiyo City, Nelum Kuluna serves as the central landmark for high-altitude meets, VIP penthouses, rooftop syndicate negotiations, and panoramic views of Beira Lake.',
-                tags: ['VIP Skyline', 'Beira Lakefront', 'Heist Vantage']
+                coords: 'GRID // E4-LOTUS',
+                threat: 'THREAT: HIGH',
+                title: 'Lotus Tower Spire',
+                lore: "Colombo's neon landmark rebuilt block-for-block in Minecraft. Features helipads, syndicate summit rooms, radar relays, and rooftop extraction zones.",
+                rp: 'Syndicate & Heli Ops', gear: 'Snipers & Plate Armor', transit: 'CTB Route 138 / Heli'
             },
-            clock: {
-                code: 'SEC-02 // 6.9344° N',
-                threat: 'Civic & Police Sector',
-                title: 'Old Parliament & Clock Tower',
-                desc: 'Colonial architecture meets modern street politics in the heart of Colombo Fort. Home to city courts, high-stakes armored convoy routes, and central police headquarters.',
-                tags: ['Fort Landmark', 'Police HQ', 'Convoy Route']
+            fort: {
+                coords: 'GRID // B2-FORT',
+                threat: 'THREAT: GUARDED',
+                title: 'Clock Tower & Old Parliament',
+                lore: 'Historic colonial Fort district hosting LSPD command briefings, armored bullion escorts, courtroom RP, and high-security checkpoints.',
+                rp: 'Gov, Court & Convoys', gear: 'Rifles & Riot Shields', transit: 'Fort Coastal Line'
             },
-            transit: {
-                code: 'SEC-03 // 6.9369° N',
-                threat: 'Bustling Underground',
-                title: 'Red Bus Transit & Pettah',
-                desc: 'Navigate authentic red CTB buses, dense market alleys, and hidden backroom dealers. The lifeblood of Koombiyo hustle—ideal for street chases and covert drop-offs.',
-                tags: ['Red CTB Buses', 'Black Market', 'Drift Alleys']
+            pettah: {
+                coords: 'GRID // F2-PETTAH',
+                threat: 'THREAT: VOLATILE',
+                title: 'Pettah CTB Bus Hub',
+                lore: 'Bustling market corridors where iconic Sri Lankan red buses weave past black-market dealers, chop shops, and rival crew ambushes.',
+                rp: 'Hustles & Chop Shops', gear: 'SMGs & Kevlar Rig', transit: 'All Red CTB Lines'
             },
-            arsenal: {
-                code: 'SEC-04 // CLASSIFIED',
-                threat: 'Armed Readiness',
-                title: 'Tactical Arsenal & Customs',
-                desc: 'Full GTA 5–inspired combat systems inside Minecraft: custom 3D assault rifles, SMGs, sniper optics, Kevlar ballistic vests, exotic sports cars, and armored Kuruma imports.',
-                tags: ['60+ Weapons', 'Kevlar Armor', '85+ Vehicles']
+            galleface: {
+                coords: 'GRID // A5-COAST',
+                threat: 'THREAT: MODERATE',
+                title: 'Galle Face Turf',
+                lore: 'Oceanfront boulevard for midnight drift meets, smuggling handoffs, street photography, and sunset crew hangouts.',
+                rp: 'Drift Meets & Drops', gear: 'Pistols & Light Vest', transit: 'Marine Drive Strip'
+            },
+            armory: {
+                coords: 'GRID // F5-BUNKER',
+                threat: 'THREAT: EXTREME',
+                title: 'Armory Safehouse',
+                lore: 'Subterranean Colombo vault for weapon crafting, armor plating upgrades, heist planning, and encrypted crew stash lockers.',
+                rp: 'Heist Prep & Crafting', gear: 'Full Tactical Loadout', transit: 'Encrypted Tunnel'
             }
         };
 
-        document.querySelectorAll('.district-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.district-btn').forEach(b => {
-                    b.className = 'district-btn px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition';
-                });
-                btn.className = 'district-btn active px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-amberlamp text-noir font-bold transition';
-
-                const d = districts[btn.dataset.district];
-                const content = document.getElementById('distContent');
-                content.style.opacity = '0';
-                setTimeout(() => {
-                    document.getElementById('distCode').textContent = d.code;
-                    document.getElementById('distThreat').textContent = d.threat;
-                    document.getElementById('distTitle').textContent = d.title;
-                    document.getElementById('distDesc').textContent = d.desc;
-                    document.getElementById('distTags').innerHTML = d.tags.map(t =>
-                        `<span class="px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-zinc-300 uppercase">${t}</span>`
-                    ).join('');
-                    content.style.opacity = '1';
-                }, 180);
+        document.querySelectorAll('.map-node').forEach(node => {
+            node.addEventListener('click', () => {
+                playTone(620);
+                const s = sectors[node.dataset.sector];
+                if (!s) return;
+                document.getElementById('sectorCoords').textContent = s.coords;
+                document.getElementById('sectorThreat').textContent = s.threat;
+                document.getElementById('sectorTitle').textContent = s.title;
+                document.getElementById('sectorLore').textContent = s.lore;
+                document.getElementById('sectorRp').textContent = s.rp;
+                document.getElementById('sectorGear').textContent = s.gear;
+                document.getElementById('sectorTransit').textContent = s.transit;
+                showToast(`Inspecting ${s.title}`, 'fa-solid fa-location-dot');
             });
         });
 
-        // --- 9. Shop Catalog, Currency Switch & Cart Drawer ---
-        const products = [
-            { id: 1, name: 'Kingpin VIP Rank', category: 'ranks', lkr: 3500, usd: 12, icon: 'fa-crown', tag: 'Most Popular', perks: ['Custom Chat Prefix', 'Priority Queue Access', '3x Extra Garage Slots', 'Daily $50,000 Bonus'] },
-            { id: 2, name: 'Syndicate Boss Rank', category: 'ranks', lkr: 6500, usd: 22, icon: 'fa-gem', tag: 'Executive', perks: ['All Kingpin Perks', 'Create Official Gang', 'Custom License Plate', 'Monthly Weapon Crate'] },
-            { id: 3, name: 'Lamborghini Revuelto', category: 'vehicles', lkr: 4200, usd: 14, icon: 'fa-car-side', tag: 'Import', perks: ['Top Speed 220 KM/H', 'Custom Drift Tuning', 'Amber Underglow Kit', 'Permanent Insurance'] },
-            { id: 4, name: 'Armored Kuruma', category: 'vehicles', lkr: 2800, usd: 9.5, icon: 'fa-shield-halved', tag: 'Heist Spec', perks: ['Bulletproof Windows', 'Reinforced Chassis', '4-Door Crew Transport', 'Tactical Horn'] },
-            { id: 5, name: 'Black Market Crate x5', category: 'weapons', lkr: 1500, usd: 5, icon: 'fa-crosshairs', tag: 'Tactical', perks: ['Gold AK-47 Drop Chance', 'Sniper & SMG Skins', 'Kevlar Vest Bundles', 'Suppressor Mods'] },
-            { id: 6, name: 'Colombo Hustler Pack', category: 'starter', lkr: 1800, usd: 6, icon: 'fa-briefcase', tag: 'Starter', perks: ['$150,000 In-Game Cash', 'Civic Drift Import', 'Micro SMG + 3 Mags', 'Level 2 Kevlar Vest'] }
+        // Shop, Currency Toggle & Slide-Over Armory Bag
+        const catalog = [
+            { id: 1, name: 'Colombo Kingpin Rank', cat: 'ranks', lkr: 3500, usd: 12, icon: 'fa-crown', desc: 'Priority queue, custom nameplate, and monthly RP stipend.' },
+            { id: 2, name: 'CTB Red Bus Custom', cat: 'cars', lkr: 3000, usd: 10, icon: 'fa-bus', desc: 'Iconic Sri Lankan red bus with horn, crew seats, and livery.' },
+            { id: 3, name: 'Armored Kuruma GT', cat: 'cars', lkr: 4800, usd: 16, icon: 'fa-car-side', desc: 'Reinforced getaway import with custom suspension.' },
+            { id: 4, name: '3D Tactical Rifle Pack', cat: 'guns', lkr: 2600, usd: 9, icon: 'fa-crosshairs', desc: 'Animated 3D firearms, recoil physics, and optics.' },
+            { id: 5, name: 'Lotus Heavy Armor Rig', cat: 'armor', lkr: 2200, usd: 7.5, icon: 'fa-shield-halved', desc: 'Tier-3 ballistic plate carrier for heist breaches.' },
+            { id: 6, name: 'Colombo Starter Pack', cat: 'starter', lkr: 1500, usd: 5, icon: 'fa-briefcase', desc: 'Starter cash, apartment key, phone, and first ride.' }
         ];
 
-        let cart = [];
         let currency = 'LKR';
-        let activeCategory = 'all';
+        let activeCat = 'all';
+        let cart = [];
 
-        function fmt(item) {
-            return currency === 'LKR' ? `LKR ${item.lkr.toLocaleString()}` : `$${item.usd.toFixed(2)}`;
-        }
-
-        function setCurrency(c) {
-            currency = c;
-            document.getElementById('currLkrBtn').className = c === 'LKR'
-                ? 'px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-amberlamp text-noir transition'
-                : 'px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-offwhite transition';
-            document.getElementById('currUsdBtn').className = c === 'USD'
-                ? 'px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider bg-amberlamp text-noir transition'
-                : 'px-5 py-2 rounded-full font-mono text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-offwhite transition';
-            renderShop(activeCategory);
+        function setCurrency(curr) {
+            playTone(540);
+            currency = curr;
+            document.getElementById('currLkr').className = curr === 'LKR'
+                ? 'px-3 py-1 rounded-full bg-amberlamp text-ink font-bold'
+                : 'px-3 py-1 rounded-full text-zinc-300';
+            document.getElementById('currUsd').className = curr === 'USD'
+                ? 'px-3 py-1 rounded-full bg-amberlamp text-ink font-bold'
+                : 'px-3 py-1 rounded-full text-zinc-300';
+            renderShop();
             renderCart();
         }
 
-        function renderShop(filter = 'all') {
-            activeCategory = filter;
-            const list = filter === 'all' ? products : products.filter(p => p.category === filter);
-            document.getElementById('shopGrid').innerHTML = list.map(p => `
-                <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-amberlamp text-lg">
-                                <i class="fa-solid ${p.icon}"></i>
+        function renderShop() {
+            const list = activeCat === 'all' ? catalog : catalog.filter(i => i.cat === activeCat);
+            document.getElementById('shopGrid').innerHTML = list.map(item => {
+                const price = currency === 'LKR' ? `LKR ${item.lkr.toLocaleString()}` : `$${item.usd.toFixed(2)}`;
+                return `
+                    <div class="monograph-card rounded-3xl p-6 flex flex-col justify-between hover:border-amberlamp/50 transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-amberlamp">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                </span>
+                                <span class="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-zinc-300">${item.cat}</span>
                             </div>
-                            <span class="font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-full bg-white/[0.05] text-zinc-300 border border-white/10">${p.tag}</span>
+                            <h3 class="font-display font-bold text-lg text-white">${item.name}</h3>
+                            <p class="text-zinc-400 text-xs mt-1.5 leading-relaxed">${item.desc}</p>
                         </div>
-                        <h3 class="font-display font-bold text-xl text-offwhite">${p.name}</h3>
-                        <div class="mt-2 font-mono font-bold text-2xl text-amberlamp">${fmt(p)}</div>
-                        <ul class="mt-5 space-y-2.5 text-xs text-zinc-400">
-                            ${p.perks.map(k => `<li class="flex items-center gap-2.5"><i class="fa-solid fa-angle-right text-crimson"></i><span>${k}</span></li>`).join('')}
-                        </ul>
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                            <span class="font-mono font-bold text-base text-amberlamp">${price}</span>
+                            <button onclick="addToCart(${item.id})" class="shimmer-btn px-4 py-2.5 rounded-xl bg-crimson hover:bg-amberlamp text-white hover:text-ink font-mono font-bold text-xs uppercase transition">
+                                Add to Bag
+                            </button>
+                        </div>
                     </div>
-                    <button onclick="addToCart(${p.id})" class="shimmer-btn mt-7 w-full py-3.5 rounded-full bg-white/[0.06] hover:bg-amberlamp border border-white/10 hover:border-amberlamp text-offwhite hover:text-noir font-display font-bold text-[11px] uppercase tracking-widest transition">
-                        Add to Bag
-                    </button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
         renderShop();
 
         document.querySelectorAll('.shop-tab').forEach(tab => {
             tab.addEventListener('click', () => {
+                playTone(490);
+                activeCat = tab.dataset.cat;
                 document.querySelectorAll('.shop-tab').forEach(t => {
-                    t.className = 'shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-white/[0.04] border border-white/10 text-zinc-300 hover:border-amberlamp/50 transition';
+                    t.className = 'shop-tab px-3.5 py-2 rounded-full monograph-card text-zinc-300 hover:text-white';
                 });
-                tab.className = 'shop-tab px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider bg-offwhite text-noir font-bold transition';
-                renderShop(tab.dataset.category);
+                tab.className = 'shop-tab px-3.5 py-2 rounded-full bg-white text-ink font-bold';
+                renderShop();
             });
         });
 
         function addToCart(id) {
-            const p = products.find(x => x.id === id);
-            const found = cart.find(x => x.id === id);
-            if (found) found.qty++;
-            else cart.push({ ...p, qty: 1 });
+            playTone(760);
+            const item = catalog.find(i => i.id === id);
+            const found = cart.find(i => i.id === id);
+            if (found) found.qty += 1;
+            else cart.push({ ...item, qty: 1 });
             renderCart();
-            showToast(`Added ${p.name}`, 'fa-solid fa-bag-shopping');
+            showToast(`Added ${item.name}`, 'fa-solid fa-bag-shopping');
         }
 
-        function changeQty(id, delta) {
-            const item = cart.find(x => x.id === id);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+        function updateQty(id, delta) {
+            playTone(500);
+            const found = cart.find(i => i.id === id);
+            if (!found) return;
+            found.qty += delta;
+            if (found.qty <= 0) cart = cart.filter(i => i.id !== id);
             renderCart();
         }
 
@@ -1032,40 +905,37 @@
             const count = cart.reduce((s, i) => s + i.qty, 0);
             document.getElementById('cartBadge').textContent = count;
             const box = document.getElementById('cartItems');
-
-            if (cart.length === 0) {
-                box.innerHTML = `<div class="text-center text-zinc-600 py-20 font-mono text-xs uppercase tracking-widest">Your armory bag is empty</div>`;
+            if (!cart.length) {
+                box.innerHTML = '<div class="text-center text-zinc-500 font-mono text-xs uppercase py-16">Your bag is empty</div>';
                 document.getElementById('cartTotal').textContent = currency === 'LKR' ? 'LKR 0' : '$0.00';
                 return;
             }
-
             let total = 0;
             box.innerHTML = cart.map(i => {
                 const sub = (currency === 'LKR' ? i.lkr : i.usd) * i.qty;
                 total += sub;
                 return `
-                    <div class="bg-surface border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <h4 class="font-display font-bold text-xs text-offwhite truncate">${i.name}</h4>
-                            <p class="font-mono text-xs text-amberlamp mt-1">${currency === 'LKR' ? `LKR ${sub.toLocaleString()}` : `$${sub.toFixed(2)}`}</p>
+                    <div class="monograph-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-white">${i.name}</h4>
+                            <p class="font-mono text-xs text-amberlamp">${currency === 'LKR' ? `LKR ${sub.toLocaleString()}` : `$${sub.toFixed(2)}`}</p>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0 font-mono text-xs">
-                            <button onclick="changeQty(${i.id}, -1)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-crimson text-offwhite transition">-</button>
+                        <div class="flex items-center gap-2 font-mono text-xs">
+                            <button onclick="updateQty(${i.id},-1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-crimson">-</button>
                             <span class="w-5 text-center">${i.qty}</span>
-                            <button onclick="changeQty(${i.id}, 1)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-amberlamp hover:text-noir text-offwhite transition">+</button>
+                            <button onclick="updateQty(${i.id},1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-emerald">+</button>
                         </div>
                     </div>
                 `;
             }).join('');
-
             document.getElementById('cartTotal').textContent = currency === 'LKR' ? `LKR ${total.toLocaleString()}` : `$${total.toFixed(2)}`;
         }
         renderCart();
 
-        // Cart Drawer Controls
         const cartDrawer = document.getElementById('cartDrawer');
         const cartOverlay = document.getElementById('cartOverlay');
         function openCart() {
+            playTone(600);
             cartOverlay.classList.remove('hidden');
             setTimeout(() => cartOverlay.classList.remove('opacity-0'), 10);
             cartDrawer.classList.remove('translate-x-full');
@@ -1080,48 +950,45 @@
         cartOverlay.addEventListener('click', closeCart);
 
         document.getElementById('checkoutBtn').addEventListener('click', () => {
-            if (cart.length === 0) return showToast('Your bag is empty', 'fa-solid fa-circle-exclamation');
-            const ign = document.getElementById('cartMcUser').value.trim();
-            if (!ign) return showToast('Enter your Minecraft IGN', 'fa-solid fa-user');
-            const orderId = 'KMB-' + Math.floor(100000 + Math.random() * 900000);
+            if (!cart.length) return showToast('Add items to your bag first', 'fa-solid fa-circle-exclamation');
+            const ign = document.getElementById('cartIgn').value.trim();
+            if (!ign) return showToast('Enter your Minecraft username', 'fa-solid fa-user');
+            const orderId = 'KMB-ORD-' + Math.floor(100000 + Math.random() * 900000);
             const totalText = document.getElementById('cartTotal').textContent;
             cart = [];
             renderCart();
             closeCart();
-            openModal('Order Dispatched', `Thank you, ${ign}. Open a ticket on Discord with your Order ID to finalize ${totalText}.`, orderId);
+            openPassModal('Order Queued', `Delivery prepared for ${ign} (${totalText}). Save your Order ID for verification.`, orderId);
         });
 
-        // --- 10. Whitelist Form ---
+        // Whitelist Application
         const wlStory = document.getElementById('wlStory');
         wlStory.addEventListener('input', () => {
-            document.getElementById('charCount').textContent = `${wlStory.value.length} / 500`;
-        });
-        document.getElementById('whitelistForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const ign = document.getElementById('wlMcUser').value.trim();
-            const appId = 'CMB-PASS-' + Math.floor(10000 + Math.random() * 90000);
-            openModal('Clearance Pass Issued', `Your Colombo City Entry Clearance for ${ign} has been transmitted to Vilgrax & High Command.`, appId);
-            e.target.reset();
-            document.getElementById('charCount').textContent = '0 / 500';
+            document.getElementById('wlCount').textContent = `${wlStory.value.length} / 500`;
         });
 
-        // --- 11. Modal Controls ---
-        const infoModal = document.getElementById('infoModal');
-        const infoModalBox = document.getElementById('infoModalBox');
-        function openModal(title, desc, ref) {
+        document.getElementById('whitelistForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            playTone(820, 0.14);
+            const ign = document.getElementById('wlUsername').value.trim();
+            const passId = 'CMB-PASS-' + Math.floor(10000 + Math.random() * 90000);
+            openPassModal('Clearance Pass Issued', `Application for ${ign} logged with Vilgrax & Command.`, passId);
+            e.target.reset();
+            document.getElementById('wlCount').textContent = '0 / 500';
+        });
+
+        function openPassModal(title, msg, id) {
             document.getElementById('modalTitle').textContent = title;
-            document.getElementById('modalDesc').textContent = desc;
-            document.getElementById('modalRefBox').textContent = ref;
-            infoModal.classList.remove('hidden');
-            infoModal.classList.add('flex');
-            setTimeout(() => infoModalBox.classList.remove('scale-95'), 10);
+            document.getElementById('modalMsg').textContent = msg;
+            document.getElementById('modalId').textContent = id;
+            const modal = document.getElementById('passModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
-        function closeModal() {
-            infoModalBox.classList.add('scale-95');
-            setTimeout(() => {
-                infoModal.classList.add('hidden');
-                infoModal.classList.remove('flex');
-            }, 200);
+        function closePassModal() {
+            const modal = document.getElementById('passModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
     </script>
 </body>
