@@ -1,605 +1,110 @@
-<!doctype html>
-<html lang="en" class="dark">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KOOMBIYO RP — Real Colombo City Minecraft Roleplay</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #050507;
-      --surface: rgba(14, 14, 20, 0.78);
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --crimson: #ff1f3d;
-      --amber: #f5a623;
-      --emerald: #10b981;
-      --motion-scale: 1;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Space Grotesk', system-ui, sans-serif; }
-    body { overflow-x: hidden; background: radial-gradient(circle at 20% 10%, rgba(255, 31, 61, 0.14), transparent 40%), radial-gradient(circle at 85% 20%, rgba(245, 166, 35, 0.12), transparent 42%), var(--bg); }
-
-    .font-display { font-family: 'Unbounded', sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-
-    /* Background Canvas */
-    #colombo-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .layer { position: relative; z-index: 2; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(16px);
-      background: rgba(5, 5, 7, 0.72);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
-    .brand img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,0.04); padding: 3px; }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13px; color: var(--muted); }
-    .nav-links a { color: inherit; text-decoration: none; transition: color 0.2s; }
-    .nav-links a:hover { color: #fff; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      cursor: pointer;
-      transition: transform 0.18s, border-color 0.2s, background 0.2s;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.28); }
-    .btn-primary { background: linear-gradient(135deg, var(--crimson), #b80d28); border-color: rgba(255, 31, 61, 0.6); font-weight: 700; }
-
-    /* Sections */
-    section { max-width: 1240px; margin: 0 auto; padding: 72px 20px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
-    .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--amber); }
-    h1, h2, h3 { font-family: 'Unbounded', sans-serif; letter-spacing: -0.02em; }
-
-    /* Hero */
-    .hero {
-      padding-top: 64px;
-      padding-bottom: 56px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 4.1rem); line-height: 1.03; margin: 14px 0; }
-    .hero h1 span { color: var(--crimson); }
-    .hero p { color: var(--muted); max-width: 60ch; line-height: 1.65; }
-    .ip-box {
-      margin-top: 22px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-    }
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
-      transform: perspective(900px) rotateY(calc(var(--mx, 0) * 6deg)) rotateX(calc(var(--my, 0) * -6deg));
-      transition: transform 0.16s ease-out;
-    }
-    .hero-card img { width: min(100%, 340px); height: auto; object-fit: contain; filter: drop-shadow(0 18px 36px rgba(255, 31, 61, 0.25)); }
-
-    /* Grids & Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: rgba(245, 166, 35, 0.45); }
-    .card p { color: var(--muted); font-size: 14px; line-height: 1.55; margin-top: 8px; }
-
-    /* Shop */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
-    .price { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--amber); }
-
-    /* Staff */
-    .staff-card { text-align: center; }
-    .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px;
-      border-radius: 999px;
-      padding: 3px;
-      background: conic-gradient(from 0deg, var(--crimson), var(--amber), var(--crimson));
-    }
-    .avatar-wrap img, .avatar-unknown {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      object-fit: cover;
-      background: #121218;
-      display: grid;
-      place-items: center;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 24px;
-      color: rgba(255,255,255,0.45);
-    }
-    .owner-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(255, 31, 61, 0.16);
-      border: 1px solid rgba(255, 31, 61, 0.45);
-      color: #ff8a99;
-    }
-
-    /* Whitelist */
-    form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(5, 5, 7, 0.85);
-      color: #fff;
-      font-family: inherit;
-    }
-    textarea { min-height: 110px; resize: vertical; }
-
-    /* Drawer */
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -420px;
-      width: min(420px, 100vw);
-      height: 100vh;
-      z-index: 60;
-      background: #0c0c11;
-      border-left: 1px solid var(--border);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: right 0.28s ease;
-    }
-    .drawer.open { right: 0; }
-    .drawer-items { flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
-    .drawer-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); }
-
-    footer { border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13px; }
-
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-      form { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="KUUMBIYO CITY RP — A cinematic GTA-inspired Minecraft roleplay experience.">
+<title>KUUMBIYO CITY RP — Enter the City</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--bg:#08090b;--panel:#111216;--red:#e33136;--red2:#ff5558;--muted:#a3a3ad;--white:#f5f5f6;--line:rgba(255,255,255,.11);--font:'DM Sans',sans-serif;--display:'Barlow Condensed',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:85px}body{background:var(--bg);color:var(--white);font-family:var(--font);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+#loader{position:fixed;inset:0;background:#070709;z-index:1000;display:grid;place-items:center;transition:opacity .8s,visibility .8s}#loader.done{opacity:0;visibility:hidden}.load-inner{text-align:center}.load-mark{width:74px;height:74px;border:1px solid #ffffff30;display:grid;place-items:center;margin:0 auto 22px;transform:rotate(45deg);animation:loadpulse 1.3s infinite}.load-mark span{font:900 34px var(--display);color:var(--red);transform:rotate(-45deg)}.load-name{font:800 23px var(--display);letter-spacing:5px}.load-line{height:2px;width:190px;background:#29292e;margin:18px auto;overflow:hidden}.load-line:after{content:"";display:block;height:100%;width:45%;background:var(--red);animation:loading 1.2s ease-in-out infinite}.load-caption{font-size:9px;letter-spacing:4px;color:#85858d}@keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(240%)}}@keyframes loadpulse{50%{box-shadow:0 0 35px #e3313655}}
+nav{height:82px;position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 6.5%;border-bottom:1px solid transparent;transition:.35s}nav.scrolled{background:#09090bea;backdrop-filter:blur(18px);border-color:var(--line)}.brand{display:flex;align-items:center;gap:12px}.brand-icon{height:42px;width:42px;border:1px solid #e3313680;display:grid;place-items:center;transform:rotate(45deg);background:#e3313610}.brand-icon b{font:900 25px var(--display);color:var(--red);transform:rotate(-45deg)}.brand-name{font:800 20px var(--display);letter-spacing:1.5px;line-height:1}.brand-name small{display:block;font:600 8px var(--font);letter-spacing:3px;color:var(--muted);margin-top:4px}.nav-links{display:flex;align-items:center;gap:32px}.nav-links a{font-size:10px;font-weight:700;letter-spacing:1.5px;color:#c5c5cb;transition:.25s}.nav-links a:hover{color:var(--red2)}.nav-join,.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 21px;background:var(--red);color:white;font-size:10px;font-weight:800;letter-spacing:1.5px;border:1px solid var(--red);transition:.25s;clip-path:polygon(0 0,100% 0,100% 75%,90% 100%,0 100%)}.nav-join:hover,.btn:hover{background:#ff4a4f;transform:translateY(-3px);box-shadow:0 12px 35px #e3313640}.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;padding:145px 9% 90px;overflow:hidden;background:linear-gradient(90deg,#07080bf2 0%,#08090bd9 43%,#08090b55 100%),linear-gradient(0deg,#08090b 0%,transparent 38%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=90') center/cover}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 50%,#e331360c 50.1%,transparent 70%);pointer-events:none}.hero-grid{position:absolute;right:8%;top:18%;width:43%;height:70%;border:1px solid #ffffff13;transform:skewY(-9deg);background:linear-gradient(135deg,#ffffff08,transparent 50%);box-shadow:0 0 100px #000 inset}.hero-grid:before,.hero-grid:after{content:"";position:absolute;background:#e3313640}.hero-grid:before{height:1px;width:120%;top:25%;left:-10%}.hero-grid:after{width:1px;height:120%;left:55%;top:-10%}.hero-content{position:relative;z-index:2;max-width:760px}.eyebrow{display:flex;align-items:center;gap:13px;color:var(--red2);font-size:10px;letter-spacing:4px;font-weight:800}.eyebrow:before{content:"";width:34px;height:1px;background:var(--red)}.hero h1{font:900 clamp(68px,11vw,148px)/.78 var(--display);letter-spacing:-2px;margin:30px 0 25px;text-transform:uppercase}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px #f5f5f6;margin-top:12px}.hero h1 em{font-style:normal;color:var(--red)}.hero-desc{max-width:490px;color:#b8b8c0;font-size:14px;line-height:1.9}.hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.btn-outline{background:transparent;border:1px solid #ffffff55;clip-path:none}.btn-outline:hover{background:#ffffff12;box-shadow:none}.hero-meta{display:flex;gap:35px;margin-top:65px;padding-top:22px;border-top:1px solid var(--line);max-width:570px}.meta strong{display:block;font:800 24px var(--display)}.meta small{font-size:9px;letter-spacing:2px;color:#8f9099}.scroll-hint{position:absolute;right:6%;bottom:45px;writing-mode:vertical-rl;font-size:9px;letter-spacing:3px;color:#9c9ca4}.scroll-hint:after{content:"";display:inline-block;width:1px;height:45px;background:var(--red);margin-top:13px}
+.ticker{background:var(--red);padding:14px 0;overflow:hidden;white-space:nowrap;transform:rotate(-1deg) scale(1.02);position:relative;z-index:3}.ticker-track{display:inline-flex;gap:32px;animation:marquee 28s linear infinite;font:800 15px var(--display);letter-spacing:3px}.ticker-track span:after{content:"✦";margin-left:32px;color:#171719}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:115px 9%;position:relative}.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}.kicker{color:var(--red2);font-size:9px;letter-spacing:4px;font-weight:800;margin-bottom:15px}.section-title{font:900 clamp(43px,6vw,75px)/.9 var(--display);text-transform:uppercase}.section-title span{color:var(--red)}.section-intro{max-width:370px;color:var(--muted);font-size:12px;line-height:1.9}.about{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.about-art{min-height:480px;position:relative;background:linear-gradient(0deg,#08090b 0%,transparent 60%),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85') center/cover;border:1px solid var(--line)}.about-art:before{content:"KCRP / 001";position:absolute;top:20px;left:22px;font:700 10px var(--display);letter-spacing:3px;color:#ffffffa0}.art-stamp{position:absolute;right:-22px;bottom:35px;background:var(--red);padding:22px 28px;font:900 28px var(--display);transform:skew(-7deg);box-shadow:0 15px 40px #0008}.about-copy p{font-size:13px;line-height:2;color:#aeb0b8;margin:25px 0}.about-points{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}.point{border-left:2px solid var(--red);padding-left:13px}.point b{font:800 19px var(--display);display:block}.point small{font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.features{background:#0d0e12}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{min-height:230px;padding:28px;background:linear-gradient(145deg,#17181e,#0d0e12);border:1px solid var(--line);position:relative;overflow:hidden;transition:.35s}.feature:hover{border-color:#e3313680;transform:translateY(-7px);background:linear-gradient(145deg,#241316,#101115)}.feature-number{position:absolute;right:22px;top:18px;color:#ffffff22;font:900 42px var(--display)}.feature-icon{width:45px;height:45px;display:grid;place-items:center;border:1px solid #e3313670;color:var(--red2);font-size:20px;margin-bottom:26px}.feature h3{font:800 26px var(--display);letter-spacing:1px}.feature p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:9px;max-width:270px}
+.world{padding-bottom:90px}.world-grid{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:230px 230px;gap:14px}.world-card{position:relative;overflow:hidden;border:1px solid var(--line);background:#17181c}.world-card:first-child{grid-row:span 2}.world-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.65) saturate(.75);transition:.7s}.world-card:hover img{transform:scale(1.07);filter:brightness(.85) saturate(1)}.world-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07080bf2,transparent 65%)}.world-label{position:absolute;z-index:2;left:25px;bottom:23px}.world-label small{color:var(--red2);font-size:9px;letter-spacing:3px;font-weight:800}.world-label h3{font:900 34px var(--display);text-transform:uppercase}
+.join{background:linear-gradient(90deg,#09090bf5,#09090bd9),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=80') center/cover;text-align:center;overflow:hidden}.join:before{content:"KUUMBIYO";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font:900 19vw var(--display);color:#ffffff06;white-space:nowrap}.join-inner{position:relative;z-index:1;max-width:700px;margin:auto}.join .section-title{font-size:clamp(50px,8vw,100px)}.join p{color:#b8b8c0;line-height:1.9;font-size:13px;margin:22px auto 32px;max-width:500px}.ip-box{display:flex;max-width:500px;margin:0 auto;background:#111216;border:1px solid #ffffff30;padding:7px 7px 7px 20px;align-items:center;justify-content:space-between;gap:12px}.ip-box code{font:600 13px var(--font);color:#eee;letter-spacing:1px}.copy-btn{border:0;background:var(--red);color:white;padding:13px 18px;font-size:9px;letter-spacing:2px;font-weight:800}.copy-btn:hover{background:#ff5558}.join-note{font-size:9px!important;letter-spacing:2px;color:#777!important;margin-top:15px!important}
+.rules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rule{padding:23px 19px;border:1px solid var(--line);background:#101115}.rule b{font:800 22px var(--display);color:var(--red);display:block;margin-bottom:12px}.rule p{font-size:11px;line-height:1.8;color:var(--muted)}
+footer{padding:35px 9%;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:#777;font-size:10px}footer strong{color:#ddd;font:800 18px var(--display);letter-spacing:2px}footer a{color:#aaa}footer a:hover{color:var(--red)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}.back-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:1px solid #ffffff40;background:#111216;color:white;z-index:50;opacity:0;pointer-events:none;transition:.3s}.back-top.show{opacity:1;pointer-events:auto}.back-top:hover{background:var(--red)}
+@media(max-width:850px){nav{padding:0 5%;height:72px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:#09090b;padding:25px 7%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav-links.open{display:flex}.nav-join{display:none}.hero{padding-left:7%;background-position:60% center}.hero-grid{right:-25%;width:75%}.about{grid-template-columns:1fr;gap:45px}.about-art{min-height:370px}.feature-grid{grid-template-columns:repeat(2,1fr)}.world-grid{grid-template-rows:200px 200px}.rules-grid{grid-template-columns:repeat(2,1fr)}section{padding:85px 7%}.section-top{align-items:start;flex-direction:column}}
+@media(max-width:560px){.hero{min-height:900px;padding:130px 7% 80px;background-position:62% center}.hero h1{font-size:clamp(66px,18vw,100px)}.hero-meta{gap:18px;flex-wrap:wrap}.meta strong{font-size:20px}.feature-grid{grid-template-columns:1fr}.feature{min-height:195px}.world-grid{display:flex;flex-direction:column}.world-card{height:230px}.world-card:first-child{height:300px}.rules-grid{grid-template-columns:1fr 1fr}.rule{padding:17px 13px}.ip-box{padding-left:12px}.ip-box code{font-size:10px}footer{flex-direction:column;text-align:center}.scroll-hint{display:none}.art-stamp{right:0}.about-points{gap:13px}}
+</style>
 </head>
 <body>
-  <canvas id="colombo-canvas"></canvas>
+<div class="noise"></div>
+<div id="loader"><div class="load-inner"><div class="load-mark"><span>K</span></div><div class="load-name">KUUMBIYO CITY RP</div><div class="load-line"></div><div class="load-caption">INITIALIZING THE CITY</div></div></div>
+<nav id="navbar">
+  <a class="brand" href="#home"><div class="brand-icon"><b>K</b></div><div class="brand-name">KUUMBIYO CITY<small>ROLEPLAY EXPERIENCE</small></div></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="nav-links" id="navLinks"><a href="#home">HOME</a><a href="#about">THE CITY</a><a href="#features">FEATURES</a><a href="#world">GALLERY</a><a href="#rules">RULES</a></div>
+  <a class="nav-join" href="#join">ENTER CITY ↗</a>
+</nav>
+<main>
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="eyebrow">YOUR STORY STARTS HERE</div>
+    <h1>OWN THE<br><span><em>STREETS.</em></span></h1>
+    <p class="hero-desc">A city full of stories, ambition and unexpected turns. Build your name, find your people and write your own legacy in KUUMBIYO CITY RP.</p>
+    <div class="hero-actions"><a class="btn" href="#join">JOIN THE CITY <span>↗</span></a><a class="btn btn-outline" href="#about">DISCOVER MORE ↓</a></div>
+    <div class="hero-meta"><div class="meta"><strong>01</strong><small>ONE CITY</small></div><div class="meta"><strong>∞</strong><small>YOUR POSSIBILITIES</small></div><div class="meta"><strong>24/7</strong><small>ROLEPLAY WORLD</small></div></div>
+  </div><div class="scroll-hint">SCROLL TO EXPLORE</div>
+</section>
+<div class="ticker"><div class="ticker-track"><span>YOUR CITY. YOUR RULES. YOUR STORY.</span><span>LIVE THE ROLEPLAY</span><span>BUILD YOUR LEGACY</span><span>YOUR CITY. YOUR RULES. YOUR STORY.</span><span>LIVE THE ROLEPLAY</span><span>BUILD YOUR LEGACY</span></div></div>
+<section class="about" id="about">
+  <div class="about-art reveal"><div class="art-stamp">WELCOME HOME.</div></div>
+  <div class="about-copy reveal"><div class="kicker">01 / ABOUT THE CITY</div><h2 class="section-title">NOT JUST A<br><span>SERVER.</span><br>A LIFESTYLE.</h2><p>Welcome to KUUMBIYO CITY RP — a GTA-inspired Minecraft roleplay world where every player has a story to tell. Start from the bottom, make connections, explore the city and create your own path.</p><p>Whether you dream of building a business, cruising through the streets, joining a crew or becoming a respected citizen, the city is yours to shape.</p><div class="about-points"><div class="point"><b>OPEN WORLD</b><small>EXPLORE THE CITY</small></div><div class="point"><b>YOUR IDENTITY</b><small>CREATE YOUR STORY</small></div><div class="point"><b>COMMUNITY</b><small>MEET YOUR PEOPLE</small></div><div class="point"><b>NEW EXPERIENCES</b><small>MORE TO DISCOVER</small></div></div></div>
+</section>
+<section class="features" id="features">
+ <div class="section-top reveal"><div><div class="kicker">02 / CITY FEATURES</div><h2 class="section-title">LIVE THE <span>WORLD.</span></h2></div><p class="section-intro">A world built for players who want more than ordinary survival. Discover the systems that make every visit a new experience.</p></div>
+ <div class="feature-grid">
+  <article class="feature reveal"><span class="feature-number">01</span><div class="feature-icon">✦</div><h3>CARS & CUSTOM RIDES</h3><p>Explore the streets with a range of vehicles and make your own mark on the road.</p></article>
+  <article class="feature reveal"><span class="feature-number">02</span><div class="feature-icon">♜</div><h3>GANGS & CREWS</h3><p>Build your crew, create alliances and become part of the city's social world.</p></article>
+  <article class="feature reveal"><span class="feature-number">03</span><div class="feature-icon">⬡</div><h3>ARMOR & GEAR</h3><p>Discover equipment and progression systems designed for roleplay gameplay.</p></article>
+  <article class="feature reveal"><span class="feature-number">04</span><div class="feature-icon">⌘</div><h3>JOBS & BUSINESS</h3><p>Find your role in the city, work toward your goals and build your future.</p></article>
+  <article class="feature reveal"><span class="feature-number">05</span><div class="feature-icon">◇</div><h3>WEAPONS SYSTEM</h3><p>Game-based equipment and action experiences inside the fictional roleplay world.</p></article>
+  <article class="feature reveal"><span class="feature-number">06</span><div class="feature-icon">▣</div><h3>PROPERTIES & CITY LIFE</h3><p>Make the city feel like home and create a life that is uniquely yours.</p></article>
+ </div>
+</section>
+<section class="world" id="world">
+ <div class="section-top reveal"><div><div class="kicker">03 / CITY VISUALS</div><h2 class="section-title">A CITY TO <span>EXPLORE.</span></h2></div><p class="section-intro">The streets are waiting. Add your own in-game screenshots here to show players what your city really looks like.</p></div>
+ <div class="world-grid">
+  <div class="world-card reveal"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=85" alt="City skyline at night"><div class="world-label"><small>01 / THE STREETS</small><h3>THE CITY NEVER SLEEPS</h3></div></div>
+  <div class="world-card reveal"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85" alt="Sports car"><div class="world-label"><small>02 / AUTOMOTIVE</small><h3>MAKE YOUR MOVE</h3></div></div>
+  <div class="world-card reveal"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Night city lights"><div class="world-label"><small>03 / AFTER DARK</small><h3>FIND YOUR STORY</h3></div></div>
+ </div>
+</section>
+<section id="rules">
+ <div class="section-top reveal"><div><div class="kicker">04 / CITY CODE</div><h2 class="section-title">RESPECT THE <span>ROLEPLAY.</span></h2></div><p class="section-intro">A great city needs a great community. Keep these core principles in mind while playing.</p></div>
+ <div class="rules-grid">
+  <div class="rule reveal"><b>01 / RESPECT</b><p>Treat every player and staff member with respect. Harassment is not welcome.</p></div>
+  <div class="rule reveal"><b>02 / FAIR PLAY</b><p>No cheats, exploits or unfair advantages. Keep the experience fair for everyone.</p></div>
+  <div class="rule reveal"><b>03 / ROLEPLAY</b><p>Stay in character where required and respect the server's roleplay systems.</p></div>
+  <div class="rule reveal"><b>04 / STAFF</b><p>Follow official staff instructions and use the proper channels for support.</p></div>
+ </div>
+</section>
+<section class="join" id="join"><div class="join-inner reveal"><div class="kicker">05 / YOUR NEXT CHAPTER</div><h2 class="section-title">THE CITY IS<br><span>CALLING.</span></h2><p>Your story is waiting to be written. Connect with the community, get the server details and prepare to enter KUUMBIYO CITY RP.</p><div class="ip-box"><code id="serverIp">YOUR-SERVER-IP:PORT</code><button class="copy-btn" id="copyBtn">COPY IP ↗</button></div><p class="join-note" id="copyNote">REPLACE THE SAMPLE IP WITH YOUR REAL SERVER ADDRESS</p><div style="margin-top:25px"><a class="btn" id="discordLink" href="https://discord.com/" target="_blank" rel="noopener">JOIN OUR DISCORD ↗</a></div></div></section>
+</main>
+<footer><div><strong>KUUMBIYO CITY RP</strong><div style="margin-top:7px">YOUR CITY. YOUR STORY.</div></div><div>© <span id="year"></span> KUUMBIYO CITY RP. ALL RIGHTS RESERVED.</div><div><a href="#home">BACK TO TOP ↑</a></div></footer>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<script>
+// QUICK SETUP: Replace these values with your real Minecraft server IP and Discord invite.
+const SERVER_IP = "YOUR-SERVER-IP:PORT";
+const DISCORD_INVITE = "https://discord.gg/YOUR-INVITE";
+document.getElementById("serverIp").textContent = SERVER_IP;
+document.getElementById("discordLink").href = DISCORD_INVITE;
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  <header class="layer">
-    <div class="nav-wrap">
-      <a href="#top" class="brand">
-        <img id="nav-logo" src="kuumbiyo_logo.png" alt="Koombiyo RP Logo" onerror="this.style.display='none'" />
-        <div>
-          <div class="font-display" style="font-size: 14px;">KOOMBIYO RP</div>
-          <div class="font-mono" style="font-size: 10px; color: var(--amber);">COLOMBO CITY MC</div>
-        </div>
-      </a>
-
-      <nav class="nav-links">
-        <a href="#map">Colombo Map</a>
-        <a href="#shop">Shop</a>
-        <a href="#staff">Staff</a>
-        <a href="#whitelist">Whitelist</a>
-      </nav>
-
-      <div class="nav-actions">
-        <label class="btn" style="margin:0;">
-          Logo
-          <input id="logo-upload" type="file" accept="image/*" hidden />
-        </label>
-        <button id="currency-btn" class="btn" type="button">LKR</button>
-        <button id="motion-btn" class="btn" type="button">Motion: ON</button>
-        <button id="cart-open-btn" class="btn btn-primary" type="button">Bag (<span id="cart-count">0</span>)</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="layer">
-    <section class="hero">
-      <div>
-        <div class="tag">GTA 5 Inspired Minecraft RP • Sri Lanka</div>
-        <h1>LIVE THE <span>COLOMBO</span> LIFE.</h1>
-        <p>
-          Real Sri Lanka Colombo City Minecraft map — featuring Lotus Tower, Clock Tower & Fort, red Colombo buses,
-          custom guns, armor, vehicles, turf wars, and high-stakes roleplay.
-        </p>
-        <div class="ip-box">
-          <span>IP: <strong id="server-ip">play.koombiyorp.lk</strong></span>
-          <button id="copy-ip-btn" class="btn" type="button">Copy</button>
-        </div>
-        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="#whitelist" class="btn btn-primary" style="text-decoration:none;">Apply Whitelist</a>
-          <a href="#shop" class="btn" style="text-decoration:none;">Open Shop</a>
-        </div>
-      </div>
-
-      <div class="hero-card" id="hero-card">
-        <img id="hero-logo" src="kuumbiyo_logo.png" alt="Koombiyo City Roleplay Server" onerror="this.style.opacity='0.2'" />
-        <div class="font-mono" style="margin-top: 12px; font-size: 12px; color: var(--muted);">
-          6.9271° N, 79.8612° E • SEASON 01
-        </div>
-      </div>
-    </section>
-
-    <section id="map">
-      <div class="section-head">
-        <div>
-          <div class="tag">Districts & Arsenal</div>
-          <h2>Colombo City Map</h2>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="tag">01 / Landmark</div>
-          <h3>Lotus Tower & Slave Island</h3>
-          <p>Vertical sniper sightlines, rooftop deals, and high-altitude syndicate drops overlooking Beira Lake.</p>
-        </div>
-        <div class="card">
-          <div class="tag">02 / Transit</div>
-          <h3>Fort, Clock Tower & Red Buses</h3>
-          <p>Real Colombo street layouts with custom CTB red buses, armored convoys, and police checkpoints.</p>
-        </div>
-        <div class="card">
-          <div class="tag">03 / Underworld</div>
-          <h3>Guns, Armor & Custom Cars</h3>
-          <p>GTA-style weapon tiers, ballistic vests, street-tuned imports, and Galle Face midnight turf wars.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="shop">
-      <div class="section-head">
-        <div>
-          <div class="tag">Underground Store</div>
-          <h2>Server Shop</h2>
-        </div>
-        <div class="filters" id="shop-filters">
-          <button class="chip active" data-cat="all">All</button>
-          <button class="chip" data-cat="ranks">Ranks</button>
-          <button class="chip" data-cat="vehicles">Vehicles</button>
-          <button class="chip" data-cat="weapons">Guns & Armor</button>
-        </div>
-      </div>
-      <div class="grid-4" id="shop-grid"></div>
-    </section>
-
-    <section id="staff">
-      <div class="section-head">
-        <div>
-          <div class="tag">Command Dossier</div>
-          <h2>Staff Team</h2>
-        </div>
-      </div>
-      <div class="grid-4">
-        <div class="card staff-card">
-          <div class="avatar-wrap">
-            <img src="favicon.png" alt="Vilgrax" onerror="this.style.display='none'" />
-          </div>
-          <h3>Vilgrax</h3>
-          <div class="owner-badge">OWNER</div>
-          <p>Founder & Executive Architect of Koombiyo Colombo RP.</p>
-        </div>
-        <div class="card staff-card">
-          <div class="avatar-wrap"><div class="avatar-unknown">?</div></div>
-          <h3>Unknown</h3>
-          <div class="tag" style="margin-top:6px;">Head Admin</div>
-          <p>Classified operations clearance.</p>
-        </div>
-        <div class="card staff-card">
-          <div class="avatar-wrap"><div class="avatar-unknown">?</div></div>
-          <h3>Unknown</h3>
-          <div class="tag" style="margin-top:6px;">Lead Developer</div>
-          <p>Classified systems & map engineering.</p>
-        </div>
-        <div class="card staff-card">
-          <div class="avatar-wrap"><div class="avatar-unknown">?</div></div>
-          <h3>Unknown</h3>
-          <div class="tag" style="margin-top:6px;">Moderator</div>
-          <p>Classified city enforcement.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="whitelist">
-      <div class="section-head">
-        <div>
-          <div class="tag">Entry Clearance</div>
-          <h2>Whitelist Application</h2>
-        </div>
-      </div>
-      <form id="whitelist-form">
-        <div>
-          <label for="mc-name">Minecraft Username</label>
-          <input id="mc-name" required placeholder="Pasan_15" />
-        </div>
-        <div>
-          <label for="dc-tag">Discord Username</label>
-          <input id="dc-tag" required placeholder="username" />
-        </div>
-        <div>
-          <label for="age">Age</label>
-          <input id="age" type="number" min="13" max="99" required value="16" />
-        </div>
-        <div>
-          <label for="role">Primary Role</label>
-          <select id="role">
-            <option>Street Hustler</option>
-            <option>Colombo Police</option>
-            <option>Mechanic / Tuner</option>
-            <option>Cartel Enforcer</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="backstory">Character Backstory (<span id="bio-count">0</span>/300)</label>
-          <textarea id="backstory" maxlength="300" required placeholder="How did your character rise in Colombo?"></textarea>
-        </div>
-        <div class="full" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary">Submit Whitelist</button>
-          <div id="whitelist-result" class="font-mono" style="font-size:12px; color:var(--emerald);"></div>
-        </div>
-      </form>
-    </section>
-  </main>
-
-  <aside class="drawer" id="cart-drawer">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="font-size:16px;">Armory Bag</h3>
-      <button id="cart-close-btn" class="btn" type="button">Close</button>
-    </div>
-    <div class="drawer-items" id="cart-items"></div>
-    <div style="border-top:1px solid var(--border); padding-top:12px;">
-      <div style="display:flex; justify-content:space-between; margin-bottom:10px;" class="font-mono">
-        <span>Total</span>
-        <span id="cart-total">LKR 0</span>
-      </div>
-      <button id="checkout-btn" class="btn btn-primary" style="width:100%;" type="button">Generate Order ID</button>
-      <div id="order-msg" class="font-mono" style="margin-top:8px; font-size:12px; color:var(--amber);"></div>
-    </div>
-  </aside>
-
-  <footer class="layer">
-    KOOMBIYO RP — Real Sri Lanka Colombo City Minecraft Server • play.koombiyorp.lk
-  </footer>
-
-  <script>
-    const ITEMS = [
-      { id: 'don', name: 'Don Syndicate Rank', cat: 'ranks', lkr: 2500, usd: 8.5, desc: 'Priority queue, custom prefix & garage slot.' },
-      { id: 'bus', name: 'Colombo Express Bus', cat: 'vehicles', lkr: 4200, usd: 14, desc: 'Custom CTB-inspired route vehicle.' },
-      { id: 'car', name: 'Night Drift Import', cat: 'vehicles', lkr: 5500, usd: 18, desc: 'High-top-speed street car with neon kit.' },
-      { id: 'kit', name: 'Tactical Gun & Vest Kit', cat: 'weapons', lkr: 3800, usd: 12.5, desc: 'Starter firearms + heavy armor plates.' }
-    ];
-
-    let currency = 'LKR';
-    let activeCat = 'all';
-    let motionOn = true;
-    const cart = new Map();
-
-    const fmt = (item) => currency === 'LKR' ? `LKR ${item.lkr.toLocaleString()}` : `$${item.usd.toFixed(2)}`;
-
-    function renderShop() {
-      const grid = document.getElementById('shop-grid');
-      const list = activeCat === 'all' ? ITEMS : ITEMS.filter(i => i.cat === activeCat);
-      grid.innerHTML = list.map(item => `
-        <div class="card">
-          <div class="tag">${item.cat}</div>
-          <h3 style="font-size:16px; margin-top:6px;">${item.name}</h3>
-          <p>${item.desc}</p>
-          <div class="price-row">
-            <span class="price">${fmt(item)}</span>
-            <button class="btn" onclick="addToCart('${item.id}')">Add</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.addToCart = (id) => {
-      cart.set(id, (cart.get(id) || 0) + 1);
-      renderCart();
-      document.getElementById('cart-drawer').classList.add('open');
-    };
-
-    window.removeFromCart = (id) => {
-      cart.delete(id);
-      renderCart();
-    };
-
-    function renderCart() {
-      const wrap = document.getElementById('cart-items');
-      let count = 0, total = 0;
-      const rows = [];
-      for (const [id, qty] of cart.entries()) {
-        const item = ITEMS.find(i => i.id === id);
-        if (!item) continue;
-        count += qty;
-        total += (currency === 'LKR' ? item.lkr : item.usd) * qty;
-        rows.push(`
-          <div class="drawer-item">
-            <div>
-              <div style="font-size:13px; font-weight:700;">${item.name} x${qty}</div>
-              <div class="font-mono" style="font-size:11px; color:var(--muted);">${fmt(item)}</div>
-            </div>
-            <button class="btn" onclick="removeFromCart('${id}')">X</button>
-          </div>
-        `);
-      }
-      wrap.innerHTML = rows.length ? rows.join('') : '<p style="color:var(--muted); font-size:13px;">Your bag is empty.</p>';
-      document.getElementById('cart-count').textContent = count;
-      document.getElementById('cart-total').textContent = currency === 'LKR' ? `LKR ${total.toLocaleString()}` : `$${total.toFixed(2)}`;
-    }
-
-    document.getElementById('shop-filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('.chip');
-      if (!btn) return;
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      activeCat = btn.dataset.cat;
-      renderShop();
-    });
-
-    document.getElementById('currency-btn').addEventListener('click', (e) => {
-      currency = currency === 'LKR' ? 'USD' : 'LKR';
-      e.target.textContent = currency;
-      renderShop();
-      renderCart();
-    });
-
-    document.getElementById('cart-open-btn').addEventListener('click', () => document.getElementById('cart-drawer').classList.add('open'));
-    document.getElementById('cart-close-btn').addEventListener('click', () => document.getElementById('cart-drawer').classList.remove('open'));
-    document.getElementById('checkout-btn').addEventListener('click', () => {
-      if (!cart.size) return;
-      const code = 'KMB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      document.getElementById('order-msg').textContent = `Order ID: ${code} (Show in Discord ticket)`;
-    });
-
-    document.getElementById('copy-ip-btn').addEventListener('click', async () => {
-      await navigator.clipboard.writeText('play.koombiyorp.lk');
-      document.getElementById('copy-ip-btn').textContent = 'Copied';
-      setTimeout(() => document.getElementById('copy-ip-btn').textContent = 'Copy', 1500);
-    });
-
-    document.getElementById('logo-upload').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      document.getElementById('nav-logo').src = url;
-      document.getElementById('nav-logo').style.display = 'block';
-      document.getElementById('hero-logo').src = url;
-      document.getElementById('hero-logo').style.opacity = '1';
-    });
-
-    const bio = document.getElementById('backstory');
-    bio.addEventListener('input', () => {
-      document.getElementById('bio-count').textContent = bio.value.length;
-    });
-
-    document.getElementById('whitelist-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = 'WL-' + Math.floor(100000 + Math.random() * 900000);
-      document.getElementById('whitelist-result').textContent = `Application logged: ${id}`;
-      e.target.reset();
-      document.getElementById('bio-count').textContent = '0';
-    });
-
-    // Motion & 3D Card Tilt
-    const heroCard = document.getElementById('hero-card');
-    window.addEventListener('mousemove', (e) => {
-      if (!motionOn) return;
-      const mx = (e.clientX / window.innerWidth - 0.5) * 2;
-      const my = (e.clientY / window.innerHeight - 0.5) * 2;
-      heroCard.style.setProperty('--mx', mx.toFixed(2));
-      heroCard.style.setProperty('--my', my.toFixed(2));
-    });
-
-    document.getElementById('motion-btn').addEventListener('click', (e) => {
-      motionOn = !motionOn;
-      e.target.textContent = motionOn ? 'Motion: ON' : 'Motion: OFF';
-      if (!motionOn) {
-        heroCard.style.setProperty('--mx', '0');
-        heroCard.style.setProperty('--my', '0');
-      }
-    });
-
-    // Canvas Skyline & Sparks
-    const canvas = document.getElementById('colombo-canvas');
-    const ctx = canvas.getContext('2d');
-    const sparks = Array.from({ length: 42 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: 1 + Math.random() * 2.2,
-      s: 0.0005 + Math.random() * 0.0012,
-      c: Math.random() > 0.5 ? 'rgba(255,31,61,0.55)' : 'rgba(245,166,35,0.45)'
-    }));
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const p of sparks) {
-        if (motionOn) {
-          p.y -= p.s;
-          if (p.y < 0) { p.y = 1; p.x = Math.random(); }
-        }
-        ctx.beginPath();
-        ctx.arc(p.x * canvas.width, p.y * canvas.height, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.c;
-        ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-    draw();
-
-    renderShop();
-    renderCart();
-  </script>
+window.addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("done"),850));
+const nav=document.getElementById("navbar"),back=document.getElementById("backTop");
+window.addEventListener("scroll",()=>{nav.classList.toggle("scrolled",scrollY>30);back.classList.toggle("show",scrollY>500)});
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navLinks").classList.remove("open")));
+back.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const note=document.getElementById("copyNote"),btn=document.getElementById("copyBtn");
+ if(SERVER_IP.startsWith("YOUR-")){note.textContent="ADD YOUR REAL SERVER IP IN THE SCRIPT FIRST";return}
+ try{await navigator.clipboard.writeText(SERVER_IP);btn.textContent="COPIED ✓";note.textContent="SERVER ADDRESS COPIED — SEE YOU IN THE CITY";setTimeout(()=>btn.textContent="COPY IP ↗",1800)}
+ catch(e){note.textContent="COPY NOT AVAILABLE — SELECT THE SERVER ADDRESS MANUALLY"}
+});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
