@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koombiyo City RP | Live the Colombo Life in Minecraft</title>
+    <!-- Official Favicon -->
+    <link rel="icon" type="image/png" href="kuumbiyo_logo.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Orbitron, Rajdhani & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050507',
+                        charcoal: '#0b0b0f',
+                        neonred: '#ff1e38',
+                        neonredDark: '#b80f24',
+                        emeraldGlow: '#00f5a0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Theme & Scrollbar */
+        body {
+            background-color: #050507;
+            color: #e5e7eb;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #ff1e38; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff475c; }
+
+        /* Subtle Scanline & Grid Overlay */
+        .scanlines {
+            background:
+                linear-gradient(rgba(255, 30, 56, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 30, 56, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.22) 50%, rgba(0,0,0,0.22));
+            background-size: 48px 48px, 48px 48px, 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(12, 12, 18, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-red {
+            background: rgba(255, 30, 56, 0.07);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 30, 56, 0.3);
+        }
+
+        /* Neon Glows */
+        .glow-red {
+            box-shadow: 0 0 25px rgba(255, 30, 56, 0.35), inset 0 0 15px rgba(255, 30, 56, 0.12);
+        }
+        .glow-red-hover:hover {
+            box-shadow: 0 0 35px rgba(255, 30, 56, 0.55);
+            border-color: rgba(255, 30, 56, 0.8);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 30, 56, 0.65), 0 0 40px rgba(255, 30, 56, 0.3);
+        }
+
+        /* 3D Tilt Card Effect */
+        .tilt-card {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            transform: translateY(-6px) scale(1.015);
+            border-color: rgba(255, 30, 56, 0.6);
+            box-shadow: 0 15px 35px -10px rgba(255, 30, 56, 0.28);
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Screen Pulse */
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .loader-ring {
+            animation: pulseRing 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-logo {
+            animation: floatLogo 4.5s ease-in-out infinite;
+        }
+        @keyframes glitchText {
+            0%, 100% { text-shadow: 2px 0 #ff1e38, -2px 0 #00f5a0; }
+            25% { text-shadow: -2px 0 #ff1e38, 2px 0 #00f5a0; }
+            50% { text-shadow: 0 0 20px rgba(255,30,56,0.7); }
+        }
+        .glitch-hover:hover {
+            animation: glitchText 0.4s linear;
+        }
+    </style>
+</head>
+<body class="relative selection:bg-neonred selection:text-white">
+
+    <!-- Hidden File Input for Live Local Logo Swap -->
+    <input type="file" id="logoFileInput" accept="image/*" class="hidden" aria-label="Upload custom server logo">
+
+    <!-- Custom Loading Screen -->
+    <div id="loader" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="relative flex items-center justify-center mb-6">
+            <div class="absolute w-32 h-32 rounded-full border-2 border-neonred loader-ring"></div>
+            <div class="w-28 h-28 rounded-3xl bg-neonred/10 border border-neonred/40 flex items-center justify-center glow-red p-2 overflow-hidden">
+                <img src="kuumbiyo_logo.png" alt="Koombiyo City RP" class="w-full h-full object-contain logo-img" onerror="this.onerror=null; this.src='https://placehold.co/200x200/0b0b0f/ff1e38?text=KOOMBIYO+RP';">
+            </div>
+        </div>
+        <h2 class="font-display text-xl tracking-[0.25em] text-white font-bold">KOOMBIYO <span class="text-neonred">CITY RP</span></h2>
+        <p class="font-rajdhani text-sm tracking-[0.3em] text-gray-400 mt-2 uppercase">Loading Colombo Map...</p>
+    </div>
+
+    <!-- Subtle Scanline & Grid Overlay -->
+    <div class="fixed inset-0 scanlines z-10 opacity-35"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[90] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-red px-5 py-3.5 rounded-xl flex items-center gap-3 glow-red">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emeraldGlow text-lg"></i>
+            <span id="toastMsg" class="font-rajdhani font-semibold text-white tracking-wide">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Sticky Glassmorphism Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+            <nav class="glass rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl">
+                <!-- Official Logo Area -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian/80 border border-neonred/40 flex items-center justify-center overflow-hidden p-0.5 group-hover:border-neonred transition shrink-0">
+                        <img src="kuumbiyo_logo.png" alt="Koombiyo City RP Logo" class="w-full h-full object-contain logo-img" onerror="this.onerror=null; this.src='https://placehold.co/120x120/0b0b0f/ff1e38?text=KRP';">
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-display font-black text-base sm:text-lg tracking-wider text-white block">KOOMBIYO <span class="text-neonred">CITY</span></span>
+                        <span class="font-rajdhani text-[10px] tracking-[0.22em] text-gray-400 uppercase">Colombo RP Server</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center gap-7 font-rajdhani font-semibold text-base tracking-wider uppercase text-gray-300">
+                    <a href="#home" class="hover:text-neonred transition">Home</a>
+                    <a href="#colombo" class="hover:text-neonred transition">Colombo Map</a>
+                    <a href="#features" class="hover:text-neonred transition">Features</a>
+                    <a href="#shop" class="hover:text-neonred transition">Shop</a>
+                    <a href="#whitelist" class="hover:text-neonred transition">Whitelist</a>
+                    <a href="#staff" class="hover:text-neonred transition">Staff</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Live Player Status Pill -->
+                    <div class="hidden sm:flex items-center gap-2 bg-emeraldGlow/10 border border-emeraldGlow/30 px-3 py-1.5 rounded-full">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldGlow opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldGlow"></span>
+                        </span>
+                        <span class="font-rajdhani font-bold text-xs text-emeraldGlow tracking-wider"><span id="navPlayerCount">142</span> ONLINE</span>
+                    </div>
+
+                    <!-- Cart Toggle Button -->
+                    <button id="cartOpenBtn" class="relative p-2.5 rounded-xl bg-white/5 hover:bg-neonred/20 border border-white/10 hover:border-neonred/50 text-white transition" title="Open Cart">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span id="cartBadge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-neonred text-white text-[10px] font-bold flex items-center justify-center shadow-lg">0</span>
+                    </button>
+
+                    <!-- Discord CTA -->
+                    <a href="#discord" onclick="showToast('Discord invite link copied: discord.gg/koombiyorp', 'fa-brands fa-discord'); return false;" class="hidden sm:inline-flex items-center gap-2 bg-neonred hover:bg-neonredDark text-white font-rajdhani font-bold uppercase tracking-wider text-sm px-4 py-2 rounded-xl glow-red transition">
+                        <i class="fa-brands fa-discord"></i>
+                        <span>Discord</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-white">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobileMenu" class="hidden md:hidden mt-2 glass rounded-2xl p-4 flex flex-col gap-3 font-rajdhani font-semibold uppercase tracking-wider text-gray-200">
+                <a href="#home" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-neonred">Home</a>
+                <a href="#colombo" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-neonred">Colombo Map</a>
+                <a href="#features" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-neonred">Features</a>
+                <a href="#shop" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-neonred">Shop</a>
+                <a href="#whitelist" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-neonred">Whitelist</a>
+                <a href="#staff" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-neonred">Staff</a>
+                <button onclick="document.getElementById('logoFileInput').click()" class="text-left py-2 px-3 rounded-lg bg-neonred/10 text-neonred border border-neonred/30">
+                    <i class="fa-solid fa-upload mr-2"></i>Preview Local Logo
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Subtle Corner Button to Swap Logo Locally -->
+    <button onclick="document.getElementById('logoFileInput').click()" class="fixed bottom-6 left-6 z-40 glass hover:border-neonred px-3.5 py-2 rounded-xl text-xs font-rajdhani font-bold tracking-wider uppercase text-gray-300 hover:text-white flex items-center gap-2 transition shadow-xl" title="Default: kuumbiyo_logo.png">
+        <i class="fa-solid fa-image text-neonred"></i>
+        <span>Swap Logo</span>
+    </button>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden">
+        <!-- Animated Ember / Particle Canvas -->
+        <canvas id="emberCanvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+        <!-- Radial Vignette Glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,30,56,0.18)_0%,rgba(5,5,7,0.92)_68%)] z-0 pointer-events-none"></div>
+
+        <div class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <!-- Season & Map Badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-red mb-6">
+                <span class="w-2 h-2 rounded-full bg-emeraldGlow shadow-[0_0_10px_#00f5a0]"></span>
+                <span class="font-rajdhani font-bold text-xs sm:text-sm tracking-[0.22em] text-white uppercase">Real Sri Lanka Colombo City Map • Live Now</span>
+            </div>
+
+            <!-- Official Hero Logo Centerpiece -->
+            <div class="flex justify-center mb-5">
+                <div class="relative w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 flex items-center justify-center float-logo">
+                    <div class="absolute inset-6 rounded-full bg-neonred/20 blur-3xl"></div>
+                    <img src="kuumbiyo_logo.png" alt="Koombiyo City Roleplay Server Official Logo" class="relative z-10 w-full h-full object-contain drop-shadow-[0_15px_35px_rgba(255,30,56,0.45)] logo-img" onerror="this.onerror=null; this.src='https://placehold.co/500x500/0b0b0f/ff1e38?text=KOOMBIYO+CITY+RP';">
+                </div>
+            </div>
+
+            <!-- Tagline & Description -->
+            <h1 class="font-display font-black text-3xl sm:text-5xl md:text-6xl tracking-wider text-white uppercase glitch-hover leading-tight">
+                Live the <span class="text-neonred text-glow">Colombo Life...</span>
+            </h1>
+            <p class="font-rajdhani font-semibold text-base sm:text-xl tracking-[0.18em] text-emeraldGlow uppercase mt-3 max-w-3xl mx-auto">
+                Real Sri Lanka Colombo City Minecraft Map • GTA 5 Inspired Roleplay
+            </p>
+            <p class="text-gray-300 text-sm sm:text-base mt-3 max-w-2xl mx-auto leading-relaxed">
+                Explore a handcrafted recreation of <strong class="text-white">Colombo City</strong> inside Minecraft—complete with the iconic <strong class="text-white">Lotus Tower (Nelum Kuluna)</strong>, <strong class="text-white">Colombo Clock Tower</strong>, red <strong class="text-white">CTB buses</strong>, and bustling city streets blended with high-stakes GTA 5 RP mechanics: custom guns, exotic cars, tactical armor, heists, and gang turf wars.
+            </p>
+
+            <!-- Server IP Copy Box -->
+            <div class="mt-8 flex justify-center">
+                <button onclick="copyServerIP()" class="group glass hover:border-neonred px-6 py-3.5 rounded-2xl flex items-center gap-4 transition glow-red-hover cursor-pointer">
+                    <div class="text-left">
+                        <span class="block font-rajdhani text-[10px] tracking-[0.25em] text-gray-400 uppercase">Server IP (Click to Copy)</span>
+                        <span class="font-display font-bold text-lg sm:text-xl text-white tracking-wider group-hover:text-neonred transition">play.koombiyorp.lk</span>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-neonred/15 border border-neonred/40 flex items-center justify-center text-neonred group-hover:bg-neonred group-hover:text-white transition">
+                        <i class="fa-regular fa-copy"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Dual CTAs -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#whitelist" class="px-8 py-3.5 rounded-xl bg-neonred hover:bg-neonredDark text-white font-rajdhani font-bold text-lg uppercase tracking-wider glow-red transition flex items-center gap-2">
+                    <i class="fa-solid fa-file-signature"></i>
+                    Apply for Whitelist
+                </a>
+                <a href="#shop" class="px-8 py-3.5 rounded-xl glass hover:border-emeraldGlow text-white hover:text-emeraldGlow font-rajdhani font-bold text-lg uppercase tracking-wider transition flex items-center gap-2">
+                    <i class="fa-solid fa-store"></i>
+                    Visit Shop
+                </a>
+            </div>
+
+            <!-- Quick Stats Row -->
+            <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <div class="font-display font-black text-2xl sm:text-3xl text-emeraldGlow counter" data-target="142">0</div>
+                    <div class="font-rajdhani text-xs tracking-widest text-gray-400 uppercase mt-1">Online Citizens</div>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <div class="font-display font-black text-2xl sm:text-3xl text-white counter" data-target="85">0</div>
+                    <div class="font-rajdhani text-xs tracking-widest text-gray-400 uppercase mt-1">Custom Vehicles</div>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <div class="font-display font-black text-2xl sm:text-3xl text-neonred counter" data-target="60">0</div>
+                    <div class="font-rajdhani text-xs tracking-widest text-gray-400 uppercase mt-1">Guns & Weapons</div>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <div class="font-display font-black text-2xl sm:text-3xl text-white counter" data-target="1">1:1</div>
+                    <div class="font-rajdhani text-xs tracking-widest text-gray-400 uppercase mt-1">Colombo City Vibe</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT / REAL COLOMBO CITY MAP SECTION -->
+    <section id="colombo" class="relative z-20 py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="glass-red rounded-3xl p-8 sm:p-12 glow-red reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="inline-flex items-center gap-2 font-rajdhani font-bold text-emeraldGlow tracking-[0.25em] uppercase text-xs sm:text-sm mb-3">
+                        <i class="fa-solid fa-location-dot"></i> Sri Lanka's Flagship RP World
+                    </span>
+                    <h2 class="font-display font-black text-3xl sm:text-4xl text-white uppercase leading-tight">
+                        Real Sri Lanka <span class="text-neonred">Colombo City</span> Minecraft Map
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
+                        Forget generic template worlds. <strong class="text-white">Koombiyo City RP</strong> takes place on a custom-built <strong class="text-white">Real Sri Lanka Colombo City Minecraft Map</strong>. Cruise down familiar streets, meet your crew under the glowing skyline, and build your empire from Pettah alleys to high-rise penthouses.
+                    </p>
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass rounded-2xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-tower-broadcast text-neonred text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white uppercase">Lotus Tower</h4>
+                                <p class="text-xs text-gray-400 mt-1">Iconic Nelum Kuluna towering over the city skyline.</p>
+                            </div>
+                        </div>
+                        <div class="glass rounded-2xl p-4 flex items-start gap-3">
+                            <i class="fa-regular fa-clock text-emeraldGlow text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white uppercase">Colombo Clock Tower</h4>
+                                <p class="text-xs text-gray-400 mt-1">Historic Fort landmark at the heart of the city.</p>
+                            </div>
+                        </div>
+                        <div class="glass rounded-2xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-bus text-amber-400 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white uppercase">Red CTB Buses</h4>
+                                <p class="text-xs text-gray-400 mt-1">Authentic Sri Lankan public transport & street life.</p>
+                            </div>
+                        </div>
+                        <div class="glass rounded-2xl p-4 flex items-start gap-3">
+                            <i class="fa-solid fa-road text-blue-400 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-display font-bold text-sm text-white uppercase">Bustling Streets</h4>
+                                <p class="text-xs text-gray-400 mt-1">Shops, banks, police HQs, and hidden black markets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Card -->
+                <div class="relative flex flex-col items-center justify-center p-6 rounded-3xl bg-obsidian/70 border border-white/10">
+                    <img src="kuumbiyo_logo.png" alt="Koombiyo City Map Emblem" class="w-64 h-64 sm:w-80 sm:h-80 object-contain drop-shadow-[0_0_30px_rgba(255,30,56,0.4)] logo-img" onerror="this.onerror=null; this.src='https://placehold.co/400x400/050507/ff1e38?text=COLOMBO+CITY+MAP';">
+                    <div class="mt-4 text-center">
+                        <span class="font-display font-bold text-xs tracking-[0.25em] text-gray-400 uppercase block">Map Edition</span>
+                        <span class="font-rajdhani font-bold text-lg text-emeraldGlow tracking-wider uppercase">Colombo City v1.0 • Custom Built</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVER FEATURES SECTION -->
+    <section id="features" class="relative z-20 py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="font-rajdhani font-bold text-neonred tracking-[0.3em] uppercase text-sm">GTA 5 Inside Colombo</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2">Core Server <span class="text-neonred">Features</span></h2>
+            <div class="w-24 h-1 bg-neonred mx-auto mt-4 rounded-full shadow-[0_0_15px_#ff1e38]"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Feature 1 -->
+            <div class="glass rounded-2xl p-6 tilt-card reveal group">
+                <div class="w-14 h-14 rounded-2xl bg-neonred/15 border border-neonred/40 flex items-center justify-center text-neonred text-2xl mb-5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white uppercase tracking-wide">Custom Guns & Ballistics</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+                    ARs, SMGs, Sniper Rifles, and Shotguns with custom 3D models, recoil physics, reload animations, and tactical attachments.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">AK-47</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">M4A1</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Suppressors</span>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="glass rounded-2xl p-6 tilt-card reveal group">
+                <div class="w-14 h-14 rounded-2xl bg-emeraldGlow/15 border border-emeraldGlow/40 flex items-center justify-center text-emeraldGlow text-2xl mb-5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white uppercase tracking-wide">Cars & Red CTB Buses</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+                    Exotic sports cars, Sri Lankan CTB buses, police cruisers, and bikes with realistic drift mechanics, trunk storage, and fuel systems.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">CTB Bus</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Drift</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Garages</span>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="glass rounded-2xl p-6 tilt-card reveal group">
+                <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/40 flex items-center justify-center text-blue-400 text-2xl mb-5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white uppercase tracking-wide">Tactical Armor & Gear</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+                    Equip Kevlar vests, ballistic helmets, heist duffel bags, and encrypted voice radio systems for coordinated gang ops.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Kevlar</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Radios</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">NVGs</span>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="glass rounded-2xl p-6 tilt-card reveal group">
+                <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 text-2xl mb-5 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-white uppercase tracking-wide">Colombo Jobs & Gangs</h3>
+                <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+                    Join Police or EMS, run local businesses, trade on the black market, claim gang turfs, or pull off high-stakes bank heists.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Heists</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Jobs</span>
+                    <span class="text-[10px] font-rajdhani font-bold uppercase px-2 py-0.5 rounded bg-white/5 text-gray-300">Turfs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVER SHOP SECTION -->
+    <section id="shop" class="relative z-20 py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-10 reveal">
+            <span class="font-rajdhani font-bold text-emeraldGlow tracking-[0.3em] uppercase text-sm">Support The City</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2">Koombiyo <span class="text-neonred">Black Market</span></h2>
+            <p class="text-gray-400 text-sm mt-3 max-w-xl mx-auto">Upgrade your status with VIP ranks, exotic imports, weapon crate keys, and starter bundles. Instant automated delivery.</p>
+        </div>
+
+        <!-- Filter Tabs + Currency Toggle -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 reveal">
+            <div class="flex flex-wrap items-center justify-center gap-2.5" id="shopFilters">
+                <button data-category="all" class="shop-tab active px-5 py-2.5 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm bg-neonred text-white glow-red transition">All Items</button>
+                <button data-category="ranks" class="shop-tab px-5 py-2.5 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm glass text-gray-300 hover:text-white hover:border-neonred/50 transition">Ranks</button>
+                <button data-category="vehicles" class="shop-tab px-5 py-2.5 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm glass text-gray-300 hover:text-white hover:border-neonred/50 transition">Vehicles</button>
+                <button data-category="weapons" class="shop-tab px-5 py-2.5 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm glass text-gray-300 hover:text-white hover:border-neonred/50 transition">Weapons</button>
+                <button data-category="starter" class="shop-tab px-5 py-2.5 rounded-xl font-rajdhani font-bold uppercase tracking-wider text-sm glass text-gray-300 hover:text-white hover:border-neonred/50 transition">Starter Packs</button>
+            </div>
+
+            <!-- LKR / USD Currency Toggle -->
+            <div class="glass rounded-xl p-1 flex items-center gap-1">
+                <button id="currLkrBtn" onclick="setCurrency('LKR')" class="px-4 py-1.5 rounded-lg font-rajdhani font-bold text-xs uppercase tracking-wider bg-emeraldGlow text-black transition">LKR</button>
+                <button id="currUsdBtn" onclick="setCurrency('USD')" class="px-4 py-1.5 rounded-lg font-rajdhani font-bold text-xs uppercase tracking-wider text-gray-300 hover:text-white transition">USD</button>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="shopGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+            <!-- Products injected by JS -->
+        </div>
+    </section>
+
+    <!-- WHITELIST APPLICATION SECTION -->
+    <section id="whitelist" class="relative z-20 py-24 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <span class="font-rajdhani font-bold text-neonred tracking-[0.3em] uppercase text-sm">Join Colombo City</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2">Whitelist <span class="text-neonred">Application</span></h2>
+            <p class="text-gray-400 text-sm mt-3">Submit your character details below. Staff review applications within 24 hours.</p>
+        </div>
+
+        <form id="whitelistForm" class="glass rounded-3xl p-6 sm:p-10 glow-red reveal space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label class="block font-rajdhani font-bold uppercase tracking-wider text-xs text-gray-300 mb-2">Minecraft Username *</label>
+                    <input type="text" id="wlMcUser" required placeholder="e.g. Vilgrax_YT" class="w-full bg-obsidian/80 border border-white/10 focus:border-neonred rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                </div>
+                <div>
+                    <label class="block font-rajdhani font-bold uppercase tracking-wider text-xs text-gray-300 mb-2">Discord Username *</label>
+                    <input type="text" id="wlDiscord" required placeholder="e.g. vilgrax" class="w-full bg-obsidian/80 border border-white/10 focus:border-neonred rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-rajdhani font-bold uppercase tracking-wider text-xs text-gray-300 mb-2">Your Age *</label>
+                <input type="number" id="wlAge" min="13" max="99" required placeholder="16" class="w-full sm:w-40 bg-obsidian/80 border border-white/10 focus:border-neonred rounded-xl px-4 py-3 text-white text-sm outline-none transition">
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-2">
+                    <label class="font-rajdhani font-bold uppercase tracking-wider text-xs text-gray-300">Roleplay Experience / Character Backstory *</label>
+                    <span id="charCount" class="font-rajdhani text-xs text-gray-400">0 / 500</span>
+                </div>
+                <textarea id="wlStory" rows="4" maxlength="500" required placeholder="Tell us about your character's background in Colombo City, motivations, and previous RP experience..." class="w-full bg-obsidian/80 border border-white/10 focus:border-neonred rounded-xl px-4 py-3 text-white text-sm outline-none transition resize-none"></textarea>
+            </div>
+
+            <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" id="wlRules" required class="mt-1 w-4 h-4 accent-neonred rounded">
+                <span class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    I agree to follow all Koombiyo City RP server rules, including <strong class="text-white">No RDM/VDM</strong>, <strong class="text-white">FearRP</strong>, and <strong class="text-white">Value of Life</strong>.
+                </span>
+            </label>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-neonred hover:bg-neonredDark text-white font-display font-bold uppercase tracking-widest text-sm glow-red transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                Submit Whitelist Application
+            </button>
+        </form>
+    </section>
+
+    <!-- STAFF TEAM SECTION -->
+    <section id="staff" class="relative z-20 py-24 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <span class="font-rajdhani font-bold text-neonred tracking-[0.3em] uppercase text-sm">The Syndicate</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white uppercase mt-2">Staff <span class="text-neonred">Team</span></h2>
+            <div class="w-24 h-1 bg-neonred mx-auto mt-4 rounded-full shadow-[0_0_15px_#ff1e38]"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Owner Highlighted Card: Vilgrax -->
+            <div class="glass-red rounded-3xl p-6 text-center tilt-card glow-red reveal relative overflow-hidden">
+                <div class="absolute top-3 right-3 text-amber-400 text-xl" title="Founder & Owner">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <div class="w-24 h-24 mx-auto rounded-2xl border-2 border-neonred p-1 mb-4 bg-obsidian overflow-hidden">
+                    <img src="kuumbiyo_logo.png" alt="Vilgrax - Owner" class="w-full h-full object-contain rounded-xl logo-img" onerror="this.onerror=null; this.src='https://placehold.co/200x200/1a0508/ff1e38?text=VILGRAX';">
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-neonred text-white font-rajdhani font-bold text-xs uppercase tracking-widest mb-2">Owner & Founder</span>
+                <h3 class="font-display font-black text-2xl text-white">Vilgrax</h3>
+                <p class="text-gray-300 text-xs mt-2 leading-relaxed">
+                    Mastermind behind Koombiyo City RP. Server vision, Colombo City map direction, and underworld economics.
+                </p>
+            </div>
+
+            <!-- Head Admin: Unknown -->
+            <div class="glass rounded-3xl p-6 text-center tilt-card reveal">
+                <div class="w-24 h-24 mx-auto rounded-2xl border border-emeraldGlow/40 p-1 mb-4 bg-obsidian flex items-center justify-center">
+                    <div class="w-full h-full rounded-xl bg-emeraldGlow/10 flex items-center justify-center text-emeraldGlow text-4xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-emeraldGlow/15 border border-emeraldGlow/40 text-emeraldGlow font-rajdhani font-bold text-xs uppercase tracking-widest mb-2">Head Admin</span>
+                <h3 class="font-display font-bold text-xl text-white">Unknown</h3>
+                <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                    <span class="text-emeraldGlow font-rajdhani font-bold uppercase tracking-wider">Classified</span> — Identity to be revealed soon. Overseeing RP quality & operations.
+                </p>
+            </div>
+
+            <!-- Lead Developer: Unknown -->
+            <div class="glass rounded-3xl p-6 text-center tilt-card reveal">
+                <div class="w-24 h-24 mx-auto rounded-2xl border border-blue-500/40 p-1 mb-4 bg-obsidian flex items-center justify-center">
+                    <div class="w-full h-full rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 text-4xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/40 text-blue-400 font-rajdhani font-bold text-xs uppercase tracking-widest mb-2">Lead Developer</span>
+                <h3 class="font-display font-bold text-xl text-white">Unknown</h3>
+                <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                    <span class="text-blue-400 font-rajdhani font-bold uppercase tracking-wider">To Be Revealed</span> — Building custom weapons, vehicles, and Colombo systems.
+                </p>
+            </div>
+
+            <!-- Moderator: Unknown -->
+            <div class="glass rounded-3xl p-6 text-center tilt-card reveal">
+                <div class="w-24 h-24 mx-auto rounded-2xl border border-amber-500/40 p-1 mb-4 bg-obsidian flex items-center justify-center">
+                    <div class="w-full h-full rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-4xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                </div>
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-rajdhani font-bold text-xs uppercase tracking-widest mb-2">Moderator</span>
+                <h3 class="font-display font-bold text-xl text-white">Unknown</h3>
+                <p class="text-gray-400 text-xs mt-2 leading-relaxed">
+                    <span class="text-amber-400 font-rajdhani font-bold uppercase tracking-wider">Classified</span> — Keeping the streets of Colombo fair and handling tickets.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative z-20 border-t border-white/10 bg-charcoal/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <!-- Brand -->
+                <div class="flex items-center gap-3 justify-center md:justify-start">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian border border-neonred/50 flex items-center justify-center overflow-hidden p-0.5 shrink-0">
+                        <img src="kuumbiyo_logo.png" alt="Koombiyo City RP" class="w-full h-full object-contain logo-img" onerror="this.onerror=null; this.src='https://placehold.co/120x120/0b0b0f/ff1e38?text=KRP';">
+                    </div>
+                    <div>
+                        <div class="font-display font-black text-lg text-white">KOOMBIYO <span class="text-neonred">CITY RP</span></div>
+                        <button onclick="copyServerIP()" class="font-rajdhani text-xs text-gray-400 hover:text-neonred tracking-wider transition">play.koombiyorp.lk <i class="fa-regular fa-copy ml-1"></i></button>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap justify-center gap-5 font-rajdhani font-semibold uppercase tracking-wider text-sm text-gray-400">
+                    <a href="#home" class="hover:text-white transition">Home</a>
+                    <a href="#colombo" class="hover:text-white transition">Colombo Map</a>
+                    <a href="#features" class="hover:text-white transition">Features</a>
+                    <a href="#shop" class="hover:text-white transition">Shop</a>
+                    <a href="#whitelist" class="hover:text-white transition">Whitelist</a>
+                    <a href="#staff" class="hover:text-white transition">Staff</a>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex items-center justify-center md:justify-end gap-3">
+                    <a href="#" onclick="showToast('Discord: discord.gg/koombiyorp', 'fa-brands fa-discord'); return false;" class="w-10 h-10 rounded-xl glass hover:border-neonred hover:text-neonred flex items-center justify-center text-gray-300 transition"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" onclick="showToast('TikTok: @koombiyorp', 'fa-brands fa-tiktok'); return false;" class="w-10 h-10 rounded-xl glass hover:border-neonred hover:text-neonred flex items-center justify-center text-gray-300 transition"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" onclick="showToast('YouTube: Koombiyo City RP Official', 'fa-brands fa-youtube'); return false;" class="w-10 h-10 rounded-xl glass hover:border-neonred hover:text-neonred flex items-center justify-center text-gray-300 transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-500 font-rajdhani tracking-wider uppercase">
+                © 2026 Koombiyo City RP Minecraft Server — Live the Colombo Life. Not affiliated with Mojang or Rockstar Games.
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT SHOPPING CART DRAWER -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[70] hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-white/10 z-[80] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <h3 class="font-display font-bold text-xl text-white uppercase flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-neonred"></i> Your Cart
+            </h3>
+            <button id="cartCloseBtn" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neonred/20 text-gray-300 hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected by JS -->
+        </div>
+
+        <div class="p-6 border-t border-white/10 bg-obsidian/80 space-y-4">
+            <div>
+                <label class="block font-rajdhani font-bold text-xs uppercase tracking-wider text-gray-400 mb-1.5">Minecraft Username (For Delivery)</label>
+                <input type="text" id="cartMcUser" placeholder="Enter your exact IGN" class="w-full bg-charcoal border border-white/15 focus:border-neonred rounded-xl px-4 py-2.5 text-white text-sm outline-none">
+            </div>
+            <div class="flex items-center justify-between font-display font-bold text-lg">
+                <span class="text-gray-300">Total:</span>
+                <span id="cartTotal" class="text-emeraldGlow">LKR 0</span>
+            </div>
+            <button id="checkoutBtn" class="w-full py-3.5 rounded-xl bg-neonred hover:bg-neonredDark text-white font-display font-bold uppercase tracking-wider text-sm glow-red transition">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- WHITELIST SUCCESS / CHECKOUT MODAL -->
+    <div id="infoModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-red rounded-3xl max-w-md w-full p-8 text-center glow-red transform scale-95 transition-transform duration-300" id="infoModalBox">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldGlow/15 border border-emeraldGlow/40 flex items-center justify-center text-emeraldGlow text-3xl mb-5">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 id="modalTitle" class="font-display font-black text-2xl text-white uppercase">Application Sent!</h3>
+            <p id="modalDesc" class="text-gray-300 text-sm mt-3 leading-relaxed"></p>
+            <div id="modalRefBox" class="mt-5 p-3 rounded-xl bg-obsidian/80 border border-white/10 font-display text-neonred tracking-widest text-sm"></div>
+            <button onclick="closeModal()" class="mt-6 w-full py-3 rounded-xl bg-neonred hover:bg-neonredDark text-white font-rajdhani font-bold uppercase tracking-wider transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Loading Screen ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.classList.add('opacity-0');
+                setTimeout(() => loader.style.display = 'none', 700);
+            }, 600);
+            initEmberCanvas();
+            animateCounters();
+        });
+
+        // --- 2. Ember / Particle Canvas Background ---
+        function initEmberCanvas() {
+            const canvas = document.getElementById('emberCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+
+            function resize() {
+                width = canvas.width = canvas.parentElement.offsetWidth;
+                height = canvas.height = canvas.parentElement.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 65; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.2 + 0.6,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: -(Math.random() * 0.9 + 0.25),
+                    alpha: Math.random() * 0.7 + 0.2,
+                    color: Math.random() > 0.2 ? '#ff1e38' : '#00f5a0'
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // --- 3. Live Local Logo Swap Preview ---
+        document.getElementById('logoFileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.querySelectorAll('.logo-img').forEach(img => {
+                    img.src = event.target.result;
+                });
+                showToast('Logo preview updated locally!', 'fa-solid fa-image');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // --- 4. Toast Notification ---
+        let toastTimeout;
+        function showToast(msg, iconClass = 'fa-solid fa-circle-check') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            document.getElementById('toastIcon').className = `${iconClass} text-emeraldGlow text-lg`;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- 5. Copy Server IP ---
+        function copyServerIP() {
+            const temp = document.createElement('textarea');
+            temp.value = 'play.koombiyorp.lk';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Server IP copied: play.koombiyorp.lk', 'fa-solid fa-server');
+        }
+
+        // --- 6. Animated Counters ---
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                if (target === 1) return; // keep 1:1
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 40));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target + (target > 50 ? '+' : '');
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = current;
+                    }
+                }, 30);
+            });
+        }
+
+        // --- 7. Intersection Observer for Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- 8. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- 9. Shop Data, Currency Toggle & Cart System ---
+        const products = [
+            { id: 1, name: 'Kingpin VIP Rank', category: 'ranks', priceLkr: 3500, priceUsd: 12, icon: 'fa-crown', color: 'neonred', perks: ['Custom Chat Tag & Prefix', 'Priority Queue Access', '3x Extra Garage Slots', 'Daily $50,000 Bonus'] },
+            { id: 2, name: 'Syndicate Boss Rank', category: 'ranks', priceLkr: 6500, priceUsd: 22, icon: 'fa-gem', color: 'emeraldGlow', perks: ['All Kingpin Perks', 'Create Official Gang', 'Custom License Plate', 'Monthly Weapon Crate'] },
+            { id: 3, name: 'Lamborghini Revuelto', category: 'vehicles', priceLkr: 4200, priceUsd: 14, icon: 'fa-car-side', color: 'amber-400', perks: ['Top Speed 220 KM/H', 'Custom Drift Tuning', 'Neon Underglow Kit', 'Insured Permanently'] },
+            { id: 4, name: 'Armored Kuruma', category: 'vehicles', priceLkr: 2800, priceUsd: 9.5, icon: 'fa-shield-halved', color: 'blue-400', perks: ['Bulletproof Windows', 'Heist-Ready Armor', '4-Door Gang Transport', 'Custom Siren Horn'] },
+            { id: 5, name: 'Black Market Crate x5', category: 'weapons', priceLkr: 1500, priceUsd: 5, icon: 'fa-crosshairs', color: 'neonred', perks: ['Chance for Gold AK-47', 'Tactical Sniper Skins', 'Kevlar Vest Bundles', 'Suppressor Attachments'] },
+            { id: 6, name: 'Colombo Hustler Pack', category: 'starter', priceLkr: 1800, priceUsd: 6, icon: 'fa-briefcase', color: 'emeraldGlow', perks: ['$150,000 In-Game Cash', 'Starter Civic Drift Car', 'Micro SMG + 3 Mags', 'Level 2 Kevlar Vest'] }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+        let currentCurrency = 'LKR';
+
+        function formatPrice(item) {
+            return currentCurrency === 'LKR'
+                ? `LKR ${item.priceLkr.toLocaleString()}`
+                : `$${item.priceUsd.toFixed(2)}`;
+        }
+
+        function setCurrency(curr) {
+            currentCurrency = curr;
+            const lkrBtn = document.getElementById('currLkrBtn');
+            const usdBtn = document.getElementById('currUsdBtn');
+            if (curr === 'LKR') {
+                lkrBtn.className = 'px-4 py-1.5 rounded-lg font-rajdhani font-bold text-xs uppercase tracking-wider bg-emeraldGlow text-black transition';
+                usdBtn.className = 'px-4 py-1.5 rounded-lg font-rajdhani font-bold text-xs uppercase tracking-wider text-gray-300 hover:text-white transition';
+            } else {
+                usdBtn.className = 'px-4 py-1.5 rounded-lg font-rajdhani font-bold text-xs uppercase tracking-wider bg-emeraldGlow text-black transition';
+                lkrBtn.className = 'px-4 py-1.5 rounded-lg font-rajdhani font-bold text-xs uppercase tracking-wider text-gray-300 hover:text-white transition';
+            }
+            renderProducts(currentFilter);
+            updateCartUI();
+        }
+
+        function renderProducts(filter = 'all') {
+            currentFilter = filter;
+            const grid = document.getElementById('shopGrid');
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="glass rounded-2xl p-6 tilt-card flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-${p.color} text-xl">
+                                <i class="fa-solid ${p.icon}"></i>
+                            </div>
+                            <span class="font-rajdhani font-bold text-xs uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/5 text-gray-300">${p.category}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white">${p.name}</h3>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span class="font-display font-black text-2xl text-emeraldGlow">${formatPrice(p)}</span>
+                            <span class="text-xs text-gray-400 font-rajdhani">${currentCurrency === 'LKR' ? `($${p.priceUsd})` : `(LKR ${p.priceLkr.toLocaleString()})`}</span>
+                        </div>
+                        <ul class="mt-4 space-y-2 text-xs text-gray-300">
+                            ${p.perks.map(perk => `<li class="flex items-center gap-2"><i class="fa-solid fa-check text-neonred"></i>${perk}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <button onclick="addToCart(${p.id})" class="mt-6 w-full py-3 rounded-xl bg-white/5 hover:bg-neonred border border-white/10 hover:border-neonred text-white font-rajdhani font-bold uppercase tracking-wider text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                    </button>
+                </div>
+            `).join('');
+        }
+        renderProducts();
+
+        // Category filter buttons
+        document.querySelectorAll('.shop-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.shop-tab').forEach(b => {
+                    b.classList.remove('bg-neonred', 'text-white', 'glow-red');
+                    b.classList.add('glass', 'text-gray-300');
+                });
+                btn.classList.add('bg-neonred', 'text-white', 'glow-red');
+                btn.classList.remove('glass', 'text-gray-300');
+                renderProducts(btn.dataset.category);
+            });
+        });
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} added to cart!`, 'fa-solid fa-cart-plus');
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartBadge').textContent = count;
+            const container = document.getElementById('cartItems');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center text-gray-500 py-16"><i class="fa-solid fa-basket-shopping text-4xl mb-3 opacity-40"></i><p class="font-rajdhani uppercase tracking-wider">Your cart is empty</p></div>`;
+                document.getElementById('cartTotal').textContent = currentCurrency === 'LKR' ? 'LKR 0' : '$0.00';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                const sub = currentCurrency === 'LKR' ? item.priceLkr * item.qty : item.priceUsd * item.qty;
+                total += sub;
+                const subText = currentCurrency === 'LKR' ? `LKR ${sub.toLocaleString()}` : `$${sub.toFixed(2)}`;
+                return `
+                    <div class="glass rounded-xl p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h4 class="font-display font-bold text-sm text-white truncate">${item.name}</h4>
+                            <p class="font-rajdhani text-xs text-emeraldGlow">${subText}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-neonred text-white text-xs">-</button>
+                            <span class="font-rajdhani font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-emeraldGlow hover:text-black text-white text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cartTotal').textContent = currentCurrency === 'LKR'
+                ? `LKR ${total.toLocaleString()}`
+                : `$${total.toFixed(2)}`;
+        }
+        updateCartUI();
+
+        // Drawer Open/Close
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            setTimeout(() => cartOverlay.classList.remove('opacity-0'), 10);
+            cartDrawer.classList.remove('translate-x-full');
+        }
+        function closeCart() {
+            cartDrawer.classList.add('translate-x-full');
+            cartOverlay.classList.add('opacity-0');
+            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+        }
+        document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+        document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Checkout Flow
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                showToast('Add an item to your cart first!', 'fa-solid fa-circle-exclamation');
+                return;
+            }
+            const user = document.getElementById('cartMcUser').value.trim();
+            if (!user) {
+                showToast('Please enter your Minecraft Username!', 'fa-solid fa-user');
+                document.getElementById('cartMcUser').focus();
+                return;
+            }
+            const orderId = 'KMB-' + Math.floor(100000 + Math.random() * 900000);
+            const totalText = document.getElementById('cartTotal').textContent;
+            cart = [];
+            updateCartUI();
+            closeCart();
+            openModal('Order Confirmed!', `Thank you, ${user}! Open a ticket on Discord with your Order ID to complete payment for ${totalText}.`, `ORDER ID: ${orderId}`);
+        });
+
+        // --- 10. Whitelist Application Flow ---
+        const wlStory = document.getElementById('wlStory');
+        wlStory.addEventListener('input', () => {
+            document.getElementById('charCount').textContent = `${wlStory.value.length} / 500`;
+        });
+
+        document.getElementById('whitelistForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('wlMcUser').value.trim();
+            const appId = 'WL-' + Math.floor(10000 + Math.random() * 90000);
+            openModal('Application Submitted!', `Your whitelist application for ${user} has been sent to Vilgrax & the Staff Team. Check Discord for updates!`, `APP ID: ${appId}`);
+            e.target.reset();
+            document.getElementById('charCount').textContent = '0 / 500';
+        });
+
+        // --- 11. Modal Controls ---
+        const infoModal = document.getElementById('infoModal');
+        const infoModalBox = document.getElementById('infoModalBox');
+        function openModal(title, desc, ref) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalRefBox').textContent = ref;
+            infoModal.classList.remove('hidden');
+            infoModal.classList.add('flex');
+            setTimeout(() => infoModalBox.classList.remove('scale-95'), 10);
+        }
+        function closeModal() {
+            infoModalBox.classList.add('scale-95');
+            setTimeout(() => {
+                infoModal.classList.add('hidden');
+                infoModal.classList.remove('flex');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
